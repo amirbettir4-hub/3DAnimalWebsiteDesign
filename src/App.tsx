@@ -1,10 +1,9 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { getAnimalImage } from "./images";
+import { biomeDots, projectToPercent } from "./mapData";
 
-const leopard =
-  "https://images.unsplash.com/photo-1544979590-37e9b47eb705?auto=format&fit=crop&w=2200&q=90";
-const jellyfish =
-  "https://images.unsplash.com/photo-1495012379376-194a416fcc5f?auto=format&fit=crop&w=1400&q=90";
+const leopard = "https://images.unsplash.com/photo-1544979590-37e9b47eb705?auto=format&fit=crop&w=2200&q=90";
+const jellyfish = "https://images.unsplash.com/photo-1495012379376-194a416fcc5f?auto=format&fit=crop&w=1400&q=90";
 
 const species = [
   { name: "Snow leopard", scientific: "Panthera uncia", habitat: "Land", region: "Himalayas", status: "Vulnerable", image: getAnimalImage("Snow leopard") },
@@ -84,8 +83,6 @@ const species = [
   { name: "Arctic fox", scientific: "Vulpes lagopus", habitat: "Land", region: "Arctic tundra", status: "Least concern", image: getAnimalImage("Arctic fox") },
   { name: "Tasmanian devil", scientific: "Sarcophilus harrisii", habitat: "Land", region: "Tasmania", status: "Endangered", image: getAnimalImage("Tasmanian devil") },
   { name: "Manatee", scientific: "Trichechus manatus", habitat: "Ocean", region: "Caribbean and Gulf coast", status: "Vulnerable", image: getAnimalImage("Manatee") },
-
-  // ── 23 New Species ──
   { name: "Whale shark", scientific: "Rhincodon typus", habitat: "Ocean", region: "Tropical open oceans", status: "Vulnerable", image: getAnimalImage("Whale shark") },
   { name: "Blue whale", scientific: "Balaenoptera musculus", habitat: "Ocean", region: "Global oceans", status: "Endangered", image: getAnimalImage("Blue whale") },
   { name: "Great white shark", scientific: "Carcharodon carcharias", habitat: "Ocean", region: "Temperate coastal seas", status: "Vulnerable", image: getAnimalImage("Great white shark") },
@@ -191,8 +188,6 @@ const speciesDetails: Record<string, SpeciesDetail> = {
   "Vulpes lagopus": { diet: "Lemmings, birds, fish", lifespan: "3–6 years", size: "46–68 cm", activity: "Dawn and dusk", fact: "Its coat changes from white in winter to brown in summer, and it can survive temperatures below −50°C." },
   "Sarcophilus harrisii": { diet: "Carrion, small mammals, birds", lifespan: "5–6 years", size: "57–65 cm", activity: "Nocturnal", fact: "Its powerful bite is stronger per kilogram than any other mammal's, and it can eat up to 40% of its body weight in one sitting." },
   "Trichechus manatus": { diet: "Seagrass, aquatic plants", lifespan: "40–60 years", size: "3–4 metres", activity: "Day and night", fact: "Manatees are strict herbivores and can eat up to 10% of their body weight in plants every day." },
-
-  // 23 New
   "Rhincodon typus": { diet: "Plankton, small fish", lifespan: "70–100 years", size: "Up to 14 m", activity: "Day and night", fact: "The largest fish in the sea feeds mainly on some of the smallest organisms." },
   "Balaenoptera musculus": { diet: "Krill", lifespan: "80–90 years", size: "24–30 metres", activity: "Migratory", fact: "Its heart can weigh as much as a small car." },
   "Carcharodon carcharias": { diet: "Fish, seals, sea turtles", lifespan: "30–70 years", size: "4–6 metres", activity: "Day and night", fact: "Great whites can detect a single drop of blood in a swimming pool–sized volume of water." },
@@ -218,14 +213,7 @@ const speciesDetails: Record<string, SpeciesDetail> = {
   "Pteronura brasiliensis": { diet: "Fish, crabs, small caimans", lifespan: "10–15 years", size: "1.5–1.8 metres", activity: "Daytime", fact: "Giant otters live in tight family groups and defend territories vocally." },
 };
 
-type ExtinctSpecies = {
-  name: string;
-  scientific: string;
-  year: string;
-  region: string;
-  cause: string;
-  relative: string;
-};
+type ExtinctSpecies = { name: string; scientific: string; year: string; region: string; cause: string; relative: string; };
 
 const extinctSpecies: ExtinctSpecies[] = [
   { name: "Dodo", scientific: "Raphus cucullatus", year: "1681", region: "Mauritius, Indian Ocean", cause: "Introduced rats, pigs, and monkeys destroyed nests and eggs; sailors hunted adults for food.", relative: "Nicobar pigeon" },
@@ -298,39 +286,16 @@ function conservationContext(status: string) {
 }
 
 type FieldNote = {
-  id: string;
-  label: string;
-  title: string;
-  subtitle: string;
-  readTime: string;
-  image: string;
-  species: string;
-  region: string;
-  status: string;
-  lead: string;
-  paragraphs: string[];
-  quote: string;
-  lesson1Title: string;
-  lesson1Body: string;
-  lesson1Steps: [string, string, string][];
-  lesson2Title: string;
-  lesson2Body: string;
-  lesson2List: [string, string][];
-  glossary: [string, string][];
-  facts: [string, string][];
+  id: string; label: string; title: string; subtitle: string; readTime: string; image: string;
+  species: string; region: string; status: string; lead: string; paragraphs: string[]; quote: string;
+  lesson1Title: string; lesson1Body: string; lesson1Steps: [string, string, string][];
+  lesson2Title: string; lesson2Body: string; lesson2List: [string, string][];
+  glossary: [string, string][]; facts: [string, string][];
 };
 
 const fieldNotes: FieldNote[] = [
   {
-    id: "fn-001",
-    label: "FIELD NOTE 001 · OKAVANGO DELTA",
-    title: "Ghosts of the",
-    subtitle: "flooded forest.",
-    readTime: "8 minute read",
-    image: leopard,
-    species: "Panthera pardus",
-    region: "Okavango floodplain",
-    status: "Vulnerable",
+    id: "fn-001", label: "FIELD NOTE 001 · OKAVANGO DELTA", title: "Ghosts of the", subtitle: "flooded forest.", readTime: "8 minute read", image: leopard, species: "Panthera pardus", region: "Okavango floodplain", status: "Vulnerable",
     lead: "At the place where the river becomes forest, a spotted shadow moves between roots and reflected light.",
     paragraphs: [
       "Seasonal floods transform vast areas of rainforest into a shifting aquatic world. Trails disappear, scent marks wash away, and familiar hunting grounds become channels. The animals that remain must read an entirely different map.",
@@ -340,35 +305,15 @@ const fieldNotes: FieldNote[] = [
     quote: "To protect a species, we must protect the routes it has not yet needed to take.",
     lesson1Title: "How a floodplain works",
     lesson1Body: "A floodplain is low-lying land that regularly receives water from a river. In the Okavango, seasonal water spreads across grassland and woodland instead of flowing directly into the sea. This pulse creates temporary channels, replenishes soil, and concentrates fish, antelope, birds, and predators around changing resources.",
-    lesson1Steps: [
-      ["01", "RAIN", "Water falls hundreds of kilometres upstream."],
-      ["02", "FLOOD", "Slow-moving water spreads across the delta."],
-      ["03", "RENEWAL", "Nutrients support a burst of biological activity."],
-    ],
+    lesson1Steps: [["01", "RAIN", "Water falls hundreds of kilometres upstream."], ["02", "FLOOD", "Slow-moving water spreads across the delta."], ["03", "RENEWAL", "Nutrients support a burst of biological activity."]],
     lesson2Title: "Why predators matter",
     lesson2Body: "Large predators influence where herbivores feed and how long they remain in one place. This can prevent intense grazing in vulnerable areas and helps vegetation recover. Their presence also indicates that the ecosystem still has enough connected habitat and prey to support a complex food web.",
-    lesson2List: [
-      ["POPULATION", "Predators can prevent any one prey species from becoming overly abundant."],
-      ["BEHAVIOR", "The risk of predation changes when and where herbivores feed."],
-      ["BIODIVERSITY", "Balanced food webs create opportunities for more species to coexist."],
-    ],
-    glossary: [
-      ["Wildlife corridor", "A connected route that lets animals move safely between habitats."],
-      ["Camera trap", "A motion-triggered camera used to observe wildlife without a person present."],
-      ["Trophic cascade", "Changes that move through a food web when predators increase or decline."],
-    ],
+    lesson2List: [["POPULATION", "Predators can prevent any one prey species from becoming overly abundant."], ["BEHAVIOR", "The risk of predation changes when and where herbivores feed."], ["BIODIVERSITY", "Balanced food webs create opportunities for more species to coexist."]],
+    glossary: [["Wildlife corridor", "A connected route that lets animals move safely between habitats."], ["Camera trap", "A motion-triggered camera used to observe wildlife without a person present."], ["Trophic cascade", "Changes that move through a food web when predators increase or decline."]],
     facts: [["12 KM", "DAILY RANGE"], ["58%", "FOREST COVER"], ["03:42", "CAMERA CAPTURE"]],
   },
   {
-    id: "fn-002",
-    label: "FIELD NOTE 002 · HIMALAYAS",
-    title: "The ghost",
-    subtitle: "above the clouds.",
-    readTime: "6 minute read",
-    image: getAnimalImage("Snow leopard"),
-    species: "Panthera uncia",
-    region: "Himalayan high ranges",
-    status: "Vulnerable",
+    id: "fn-002", label: "FIELD NOTE 002 · HIMALAYAS", title: "The ghost", subtitle: "above the clouds.", readTime: "6 minute read", image: getAnimalImage("Snow leopard"), species: "Panthera uncia", region: "Himalayan high ranges", status: "Vulnerable",
     lead: "Above the tree line, where oxygen thins and the wind never rests, a pale shape moves across cliffs like weather.",
     paragraphs: [
       "Snow leopards inhabit some of the most extreme terrain on Earth, ranging across alpine meadows, rocky cliffs, and frozen ravines. Their wide paws distribute weight across deep snow, while a long, thick tail helps balance on near-vertical ledges.",
@@ -378,35 +323,15 @@ const fieldNotes: FieldNote[] = [
     quote: "The mountain does not reveal its rarest hunters. It simply leaves footprints in snow.",
     lesson1Title: "Life in thin air",
     lesson1Body: "High-altitude predators have enlarged chests, powerful hearts, and dense fur adapted to cold, low-oxygen conditions. Their prey migrates vertically with the seasons, forcing predators to roam across vast mountain territories.",
-    lesson1Steps: [
-      ["01", "SNOWLINE", "Prey follows melting snow to high summer pastures."],
-      ["02", "LEDGES", "Steep cliffs provide ambush cover and secure resting sites."],
-      ["03", "DESCENT", "Cold seasons push life back toward lower valleys."],
-    ],
+    lesson1Steps: [["01", "SNOWLINE", "Prey follows melting snow to high summer pastures."], ["02", "LEDGES", "Steep cliffs provide ambush cover and secure resting sites."], ["03", "DESCENT", "Cold seasons push life back toward lower valleys."]],
     lesson2Title: "Why corridors matter",
     lesson2Body: "Mountain ranges cross national borders. Protecting connected high-altitude habitat ensures that snow leopards can find mates, follow prey, and avoid inbreeding.",
-    lesson2List: [
-      ["RANGE", "Single cats can patrol hundreds of square kilometres."],
-      ["CONNECTIVITY", "Safe passes allow movement between isolated valleys."],
-      ["COEXISTENCE", "Community programs reduce livestock conflict."],
-    ],
-    glossary: [
-      ["Alpine zone", "The high mountain region above the tree line."],
-      ["Camera trap", "A remote camera triggered by movement."],
-      ["Home range", "The territory an animal regularly patrols."],
-    ],
+    lesson2List: [["RANGE", "Single cats can patrol hundreds of square kilometres."], ["CONNECTIVITY", "Safe passes allow movement between isolated valleys."], ["COEXISTENCE", "Community programs reduce livestock conflict."]],
+    glossary: [["Alpine zone", "The high mountain region above the tree line."], ["Camera trap", "A remote camera triggered by movement."], ["Home range", "The territory an animal regularly patrols."]],
     facts: [["5,500 M", "MAX ALTITUDE"], ["1 M", "TAIL LENGTH"], ["3,500+", "WILD POPULATION"]],
   },
   {
-    id: "fn-003",
-    label: "FIELD NOTE 003 · PACIFIC OCEAN",
-    title: "Songs across",
-    subtitle: "the deep.",
-    readTime: "7 minute read",
-    image: getAnimalImage("Humpback whale"),
-    species: "Megaptera novaeangliae",
-    region: "Pacific migration routes",
-    status: "Recovering",
+    id: "fn-003", label: "FIELD NOTE 003 · PACIFIC OCEAN", title: "Songs across", subtitle: "the deep.", readTime: "7 minute read", image: getAnimalImage("Humpback whale"), species: "Megaptera novaeangliae", region: "Pacific migration routes", status: "Recovering",
     lead: "For half the year they feed in cold, rich waters. For the other half they travel thousands of kilometres to breed beneath tropical skies.",
     paragraphs: [
       "Humpback whales make some of the longest migrations of any mammal. Their journeys connect polar feeding grounds with warm, shallow breeding lagoons, passing through shipping lanes and coastal waters.",
@@ -416,35 +341,15 @@ const fieldNotes: FieldNote[] = [
     quote: "A whale song is a message written in water, heard across an entire ocean.",
     lesson1Title: "How migration works",
     lesson1Body: "Humpbacks feed heavily on krill and small fish in cold, nutrient-rich seas, building blubber reserves. They then fast for much of the time in warmer breeding grounds, relying on stored energy.",
-    lesson1Steps: [
-      ["01", "FEED", "Summer feeding in cold, productive waters."],
-      ["02", "TRAVEL", "Long-distance migration across ocean basins."],
-      ["03", "BREED", "Warm lagoons provide shelter for calves."],
-    ],
+    lesson1Steps: [["01", "FEED", "Summer feeding in cold, productive waters."], ["02", "TRAVEL", "Long-distance migration across ocean basins."], ["03", "BREED", "Warm lagoons provide shelter for calves."]],
     lesson2Title: "Why sound matters",
     lesson2Body: "In the ocean, light fades quickly, but sound travels for great distances. Whales use vocalizations to communicate, navigate, and maintain social bonds across dark water.",
-    lesson2List: [
-      ["COMMUNICATION", "Songs share information across many kilometres."],
-      ["SHIPPING", "Noise pollution can mask whale calls and disrupt behavior."],
-      ["RECOVERY", "Protected migration routes help populations rebound."],
-    ],
-    glossary: [
-      ["Baleen", "Keratin plates used to filter small prey from seawater."],
-      ["Migration corridor", "A route used repeatedly by animals moving between regions."],
-      ["Song", "A structured sequence of sounds repeated by male humpbacks."],
-    ],
+    lesson2List: [["COMMUNICATION", "Songs share information across many kilometres."], ["SHIPPING", "Noise pollution can mask whale calls and disrupt behavior."], ["RECOVERY", "Protected migration routes help populations rebound."]],
+    glossary: [["Baleen", "Keratin plates used to filter small prey from seawater."], ["Migration corridor", "A route used repeatedly by animals moving between regions."], ["Song", "A structured sequence of sounds repeated by male humpbacks."]],
     facts: [["8,000 KM", "MIGRATION"], ["30 T", "ADULT WEIGHT"], ["20 MIN", "DIVE TIME"]],
   },
   {
-    id: "fn-004",
-    label: "FIELD NOTE 004 · NORTHERN EURASIA",
-    title: "The silent",
-    subtitle: "hunter of midnight.",
-    readTime: "6 minute read",
-    image: getAnimalImage("Eurasian eagle-owl"),
-    species: "Bubo bubo",
-    region: "Eurasian forests and cliffs",
-    status: "Stable",
+    id: "fn-004", label: "FIELD NOTE 004 · NORTHERN EURASIA", title: "The silent", subtitle: "hunter of midnight.", readTime: "6 minute read", image: getAnimalImage("Eurasian eagle-owl"), species: "Bubo bubo", region: "Eurasian forests and cliffs", status: "Stable",
     lead: "At dusk, a shadow leaves the cliff edge without a sound. The forest below does not hear it coming.",
     paragraphs: [
       "The Eurasian eagle-owl is one of the largest owls in the world. Its wing feathers have specialized fringed edges that break up airflow, allowing it to glide nearly silently toward prey.",
@@ -454,35 +359,15 @@ const fieldNotes: FieldNote[] = [
     quote: "Silence is not the absence of movement. For an owl, silence is the strategy.",
     lesson1Title: "Engineering silence",
     lesson1Body: "An owl's flight feathers have comb-like edges and a soft upper surface. These structures reduce turbulence, muting the sound of the wingbeat so prey does not detect the approach.",
-    lesson1Steps: [
-      ["01", "LAUNCH", "The owl drops quietly from a high perch."],
-      ["02", "GLIDE", "Fringed feathers dampen sound in flight."],
-      ["03", "STRIKE", "Prey is caught before it registers the movement."],
-    ],
+    lesson1Steps: [["01", "LAUNCH", "The owl drops quietly from a high perch."], ["02", "GLIDE", "Fringed feathers dampen sound in flight."], ["03", "STRIKE", "Prey is caught before it registers the movement."]],
     lesson2Title: "Night senses",
     lesson2Body: "Large eyes and offset ears turn darkness into an advantage. Owls can locate prey using sight and sound even when conditions seem completely dark to humans.",
-    lesson2List: [
-      ["VISION", "Large pupils gather scarce light."],
-      ["HEARING", "Asymmetrical ears help pinpoint sound direction."],
-      ["TERRITORY", "Pairs often remain in the same nesting cliffs year after year."],
-    ],
-    glossary: [
-      ["Nocturnal", "Active primarily at night."],
-      ["Fringed feathers", "Specialized feather edges that reduce flight noise."],
-      ["Raptor", "A bird of prey that hunts with talons."],
-    ],
+    lesson2List: [["VISION", "Large pupils gather scarce light."], ["HEARING", "Asymmetrical ears help pinpoint sound direction."], ["TERRITORY", "Pairs often remain in the same nesting cliffs year after year."]],
+    glossary: [["Nocturnal", "Active primarily at night."], ["Fringed feathers", "Specialized feather edges that reduce flight noise."], ["Raptor", "A bird of prey that hunts with talons."]],
     facts: [["4 KG", "ADULT WEIGHT"], ["1.8 M", "WINGSPAN"], ["20+ YRS", "LIFESPAN"]],
   },
   {
-    id: "fn-005",
-    label: "FIELD NOTE 005 · NORTH AMERICA",
-    title: "Forests built",
-    subtitle: "by teeth.",
-    readTime: "7 minute read",
-    image: getAnimalImage("North American beaver"),
-    species: "Castor canadensis",
-    region: "Northern wetlands",
-    status: "Stable",
+    id: "fn-005", label: "FIELD NOTE 005 · NORTH AMERICA", title: "Forests built", subtitle: "by teeth.", readTime: "7 minute read", image: getAnimalImage("North American beaver"), species: "Castor canadensis", region: "Northern wetlands", status: "Stable",
     lead: "A river does not need a dam to become a wetland. Sometimes, all it takes is a pair of beavers that decide to stay.",
     paragraphs: [
       "Beavers gnaw through trees, drag branches into rivers, and pack mud and sticks into intricate dams. Behind these barriers, water slows and spreads, creating ponds, marshes, and channels that support many other species.",
@@ -492,35 +377,15 @@ const fieldNotes: FieldNote[] = [
     quote: "A beaver does not adapt to the wetland. It builds the wetland.",
     lesson1Title: "How a beaver dam works",
     lesson1Body: "Beavers use branches, stones, and mud to slow water flow. The pond behind the dam provides safe water access and a place to anchor their lodge, while the slowed water spreads into surrounding soil.",
-    lesson1Steps: [
-      ["01", "FELL", "Beavers cut trees and drag branches to the water."],
-      ["02", "DAM", "Branches and mud slow the current."],
-      ["03", "WETLAND", "A pond and marsh form, supporting new life."],
-    ],
+    lesson1Steps: [["01", "FELL", "Beavers cut trees and drag branches to the water."], ["02", "DAM", "Branches and mud slow the current."], ["03", "WETLAND", "A pond and marsh form, supporting new life."]],
     lesson2Title: "Ecosystem engineers",
     lesson2Body: "Beavers are one of the clearest examples of an animal reshaping its environment. Their work benefits fish, amphibians, waterfowl, and plants that depend on slow-moving water.",
-    lesson2List: [
-      ["WATER STORAGE", "Ponds hold water through dry seasons."],
-      ["HABITAT", "Wetlands shelter fish, birds, and amphibians."],
-      ["CARBON", "Sediment trapped in ponds stores carbon in wet soils."],
-    ],
-    glossary: [
-      ["Lodge", "The beavers' domed home built from branches and mud."],
-      ["Ecosystem engineer", "An animal that alters its habitat in ways that affect other species."],
-      ["Watershed", "All the land that drains water into a particular river or lake."],
-    ],
+    lesson2List: [["WATER STORAGE", "Ponds hold water through dry seasons."], ["HABITAT", "Wetlands shelter fish, birds, and amphibians."], ["CARBON", "Sediment trapped in ponds stores carbon in wet soils."]],
+    glossary: [["Lodge", "The beavers' domed home built from branches and mud."], ["Ecosystem engineer", "An animal that alters its habitat in ways that affect other species."], ["Watershed", "All the land that drains water into a particular river or lake."]],
     facts: [["100+ M", "DAM LENGTH"], ["5 MIN", "UNDERWATER"], ["12 YRS", "AVG LIFESPAN"]],
   },
   {
-    id: "fn-006",
-    label: "FIELD NOTE 006 · ARCTIC SEA ICE",
-    title: "The last",
-    subtitle: "ice hunters.",
-    readTime: "7 minute read",
-    image: getAnimalImage("Polar bear"),
-    species: "Ursus maritimus",
-    region: "Arctic sea ice",
-    status: "Vulnerable",
+    id: "fn-006", label: "FIELD NOTE 006 · ARCTIC SEA ICE", title: "The last", subtitle: "ice hunters.", readTime: "7 minute read", image: getAnimalImage("Polar bear"), species: "Ursus maritimus", region: "Arctic sea ice", status: "Vulnerable",
     lead: "The polar bear is not a creature of the land. It belongs to the ice—a shifting white platform above a dark, cold sea.",
     paragraphs: [
       "Polar bears rely on sea ice as a platform for hunting seals. They travel long distances across frozen ocean, waiting at breathing holes and patrolling pressure ridges.",
@@ -530,35 +395,15 @@ const fieldNotes: FieldNote[] = [
     quote: "The ice is not just a habitat. For the polar bear, it is the ground beneath its entire world.",
     lesson1Title: "Hunting on ice",
     lesson1Body: "Polar bears rely on frozen seawater to reach seals. They use their excellent sense of smell to locate seal breathing holes and wait patiently for the animal to surface.",
-    lesson1Steps: [
-      ["01", "SEARCH", "Bears follow scent across wind-packed ice."],
-      ["02", "WAIT", "They stand motionless beside breathing holes."],
-      ["03", "STRIKE", "A seal surfacing becomes a rare, high-energy meal."],
-    ],
+    lesson1Steps: [["01", "SEARCH", "Bears follow scent across wind-packed ice."], ["02", "WAIT", "They stand motionless beside breathing holes."], ["03", "STRIKE", "A seal surfacing becomes a rare, high-energy meal."]],
     lesson2Title: "Why sea ice matters",
     lesson2Body: "Polar bears are specialized seal hunters. When ice disappears, they cannot hunt effectively on land and must rely on stored fat reserves.",
-    lesson2List: [
-      ["ICE LOSS", "Earlier melting reduces hunting time each season."],
-      ["DENNING", "Snow caves protect mothers and newborn cubs."],
-      ["RANGE", "Bears can roam hundreds of kilometres across frozen seas."],
-    ],
-    glossary: [
-      ["Sea ice", "Frozen seawater that floats on the ocean's surface."],
-      ["Pressure ridge", "A line of broken ice pushed upward by moving floes."],
-      ["Denning", "Shelter used by a mother bear to give birth and nurse cubs."],
-    ],
+    lesson2List: [["ICE LOSS", "Earlier melting reduces hunting time each season."], ["DENNING", "Snow caves protect mothers and newborn cubs."], ["RANGE", "Bears can roam hundreds of kilometres across frozen seas."]],
+    glossary: [["Sea ice", "Frozen seawater that floats on the ocean's surface."], ["Pressure ridge", "A line of broken ice pushed upward by moving floes."], ["Denning", "Shelter used by a mother bear to give birth and nurse cubs."]],
     facts: [["3 M", "STANDING HEIGHT"], ["600 KG", "ADULT WEIGHT"], ["30+ KM", "SWIM RANGE"]],
   },
   {
-    id: "fn-007",
-    label: "FIELD NOTE 007 · CENTRAL CHINA",
-    title: "A giant",
-    subtitle: "returns.",
-    readTime: "6 minute read",
-    image: getAnimalImage("Giant panda"),
-    species: "Ailuropoda melanoleuca",
-    region: "Chinese bamboo forests",
-    status: "Vulnerable",
+    id: "fn-007", label: "FIELD NOTE 007 · CENTRAL CHINA", title: "A giant", subtitle: "returns.", readTime: "6 minute read", image: getAnimalImage("Giant panda"), species: "Ailuropoda melanoleuca", region: "Chinese bamboo forests", status: "Vulnerable",
     lead: "In misty mountain forests, a black-and-white giant sits among bamboo, proving that conservation can change the story.",
     paragraphs: [
       "Giant pandas are specialized bamboo eaters, spending much of their day eating. Their ancestors were carnivores, but today bamboo makes up almost their entire diet.",
@@ -568,35 +413,15 @@ const fieldNotes: FieldNote[] = [
     quote: "Conservation is not only about saving a species. It is about keeping the forest whole.",
     lesson1Title: "A bamboo specialist",
     lesson1Body: "Pandas have evolved strong jaws and enlarged wrist bones that work like a thumb to grip bamboo stems. Despite this, their digestive system still resembles that of a carnivore.",
-    lesson1Steps: [
-      ["01", "FOREST", "Bamboo grows in dense mountain forests."],
-      ["02", "FEEDING", "Pandas spend up to 14 hours a day eating."],
-      ["03", "CORRIDORS", "Connected bamboo zones allow populations to mix."],
-    ],
+    lesson1Steps: [["01", "FOREST", "Bamboo grows in dense mountain forests."], ["02", "FEEDING", "Pandas spend up to 14 hours a day eating."], ["03", "CORRIDORS", "Connected bamboo zones allow populations to mix."]],
     lesson2Title: "Why reserves work",
     lesson2Body: "Protected areas give pandas safe habitat and allow their populations to recover. Protecting umbrella species like pandas also shelters many other forest plants and animals.",
-    lesson2List: [
-      ["UMBRELLA SPECIES", "Panda conservation protects entire forest ecosystems."],
-      ["HABITAT CONNECTIVITY", "Corridors link isolated bamboo patches."],
-      ["MONITORING", "Camera traps and DNA surveys track population recovery."],
-    ],
-    glossary: [
-      ["Umbrella species", "A species whose protection indirectly protects many others."],
-      ["Bamboo forest", "A forest dominated by fast-growing bamboo plants."],
-      ["Reserve network", "A connected system of protected natural areas."],
-    ],
+    lesson2List: [["UMBRELLA SPECIES", "Panda conservation protects entire forest ecosystems."], ["HABITAT CONNECTIVITY", "Corridors link isolated bamboo patches."], ["MONITORING", "Camera traps and DNA surveys track population recovery."]],
+    glossary: [["Umbrella species", "A species whose protection indirectly protects many others."], ["Bamboo forest", "A forest dominated by fast-growing bamboo plants."], ["Reserve network", "A connected system of protected natural areas."]],
     facts: [["14 HR", "DAILY EATING"], ["1,800+", "WILD PANDAS"], ["6 MM", "WRIST BONE"]],
   },
   {
-    id: "fn-008",
-    label: "FIELD NOTE 008 · CORAL SEAS",
-    title: "Architects",
-    subtitle: "of the reef.",
-    readTime: "7 minute read",
-    image: getAnimalImage("Green sea turtle"),
-    species: "Chelonia mydas",
-    region: "Tropical seagrass and reefs",
-    status: "Endangered",
+    id: "fn-008", label: "FIELD NOTE 008 · CORAL SEAS", title: "Architects", subtitle: "of the reef.", readTime: "7 minute read", image: getAnimalImage("Green sea turtle"), species: "Chelonia mydas", region: "Tropical seagrass and reefs", status: "Endangered",
     lead: "Below tropical waves, turtles graze seagrass meadows and glide between coral walls, linking distant shores across generations.",
     paragraphs: [
       "Green sea turtles travel between feeding grounds and nesting beaches across thousands of kilometres. Females return to the beaches where they hatched, navigating using ocean currents and magnetic cues.",
@@ -606,25 +431,31 @@ const fieldNotes: FieldNote[] = [
     quote: "A turtle crosses an ocean to lay eggs on a beach it remembers from birth.",
     lesson1Title: "How a reef stays alive",
     lesson1Body: "Coral reefs depend on clean water, stable temperatures, and a healthy food web. Grazing species like turtles and fish prevent algae from smothering corals.",
-    lesson1Steps: [
-      ["01", "GRAZE", "Turtles and fish keep seagrass and algae in balance."],
-      ["02", "SHELTER", "Healthy coral provides homes for countless species."],
-      ["03", "NURSERY", "Reefs and seagrass shelter young marine life."],
-    ],
+    lesson1Steps: [["01", "GRAZE", "Turtles and fish keep seagrass and algae in balance."], ["02", "SHELTER", "Healthy coral provides homes for countless species."], ["03", "NURSERY", "Reefs and seagrass shelter young marine life."]],
     lesson2Title: "Why long migrations matter",
     lesson2Body: "Sea turtles connect distant ecosystems. Their journeys highlight why international cooperation is needed to protect both nesting beaches and open-water routes.",
-    lesson2List: [
-      ["NESTING", "Warm beaches provide safe incubation for eggs."],
-      ["OCEAN ROUTES", "Migration corridors cross many national waters."],
-      ["BYCATCH", "Turtle-safe fishing gear reduces accidental deaths."],
-    ],
-    glossary: [
-      ["Seagrass meadow", "Underwater flowering plants that support marine life."],
-      ["Bycatch", "Non-target animals accidentally caught in fishing gear."],
-      ["Natal beach", "The beach where a sea turtle was born and returns to nest."],
-    ],
+    lesson2List: [["NESTING", "Warm beaches provide safe incubation for eggs."], ["OCEAN ROUTES", "Migration corridors cross many national waters."], ["BYCATCH", "Turtle-safe fishing gear reduces accidental deaths."]],
+    glossary: [["Seagrass meadow", "Underwater flowering plants that support marine life."], ["Bycatch", "Non-target animals accidentally caught in fishing gear."], ["Natal beach", "The beach where a sea turtle was born and returns to nest."]],
     facts: [["1,500 KM", "MIGRATION"], ["60+ YRS", "LIFESPAN"], ["100+", "EGGS PER NEST"]],
   },
+];
+
+// Featured specimens for the interactive lens
+const featuredSpecimens = [
+  { key: "Moon jelly", title: "Built to", em: "drift.", description: "No brain. No heart. Yet every pulse is precise. Rotate your perspective and discover a form refined over 500 million years.", image: jellyfish, code: "AA–01", depth: "200m", water: "95%", age: "500m yr", label: "Moon jelly" },
+  { key: "Blue whale", title: "Built to", em: "endure.", description: "The largest animal ever known, moving through open ocean on a heart the size of a small car.", image: getAnimalImage("Blue whale"), code: "BW–02", depth: "500m", water: "90%", age: "30m yr", label: "Blue whale" },
+  { key: "Whale shark", title: "Built to", em: "glide.", description: "A gentle giant of tropical seas, filtering plankton through a mouth wide enough to swallow a human.", image: getAnimalImage("Whale shark"), code: "WS–03", depth: "1,500m", water: "80%", age: "60m yr", label: "Whale shark" },
+  { key: "Giant manta ray", title: "Built to", em: "soar.", description: "Wings in water, gliding across reefs with one of the largest brain-to-body ratios of any fish.", image: getAnimalImage("Giant manta ray"), code: "GM–04", depth: "1,000m", water: "90%", age: "25m yr", label: "Giant manta" },
+  { key: "Humpback whale", title: "Built to", em: "sing.", description: "Long-distance travellers whose evolving songs can cross entire ocean basins.", image: getAnimalImage("Humpback whale"), code: "HW–05", depth: "200m", water: "85%", age: "45m yr", label: "Humpback whale" },
+];
+
+type FoodWebNode = { tier: string; title: string; body: string; chain: string[]; };
+
+const foodWebNodes: FoodWebNode[] = [
+  { tier: "01 · PRODUCERS", title: "Sunlight & Plankton", body: "Microscopic algae and plankton form the base of almost every marine food web.", chain: ["Phytoplankton", "Krill", "Humpback whale", "Orca"] },
+  { tier: "02 · GRAZERS", title: "Herbivores & Filterers", body: "Species that turn plant matter and plankton into animal biomass.", chain: ["Seagrass", "Green sea turtle", "Tiger shark"] },
+  { tier: "03 · PREDATORS", title: "Hunters & Ambushers", body: "Mid-level predators that control prey populations and move energy upward.", chain: ["Antelope", "Cheetah", "Lion"] },
+  { tier: "04 · APEX", title: "Apex & Keystone", body: "Top predators whose presence shapes entire ecosystems and food webs.", chain: ["Deer", "Wolf", "Trophic cascade"] },
 ];
 
 function ArrowIcon() { return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>; }
@@ -643,18 +474,18 @@ function SafeImage({ src, alt, className, style }: { src?: string; alt: string; 
   return <img src={src} alt={alt} className={className} style={style} onError={() => setFailed(true)} loading="lazy" decoding="async" />;
 }
 
-function JellySculpture() {
+function JellySculpture({ image, code }: { image: string; code: string }) {
   return (
-    <div className="sculpture-wrap" aria-label="A dimensional moon jelly specimen">
+    <div className="sculpture-wrap" aria-label="A dimensional specimen">
       <div className="model-shadow" />
       <div className="model-orbit model-orbit-wide"><span /></div>
       <div className="model-orbit model-orbit-tall"><span /></div>
       <div className="specimen-lens">
-        <div className="lens-image" style={{ backgroundImage: `url(${jellyfish})` }} />
+        <div className="lens-image" style={{ backgroundImage: `url(${image})` }} />
         <div className="lens-refraction" />
         <div className="lens-shine" />
         <div className="lens-grid"><span /><span /><span /></div>
-        <div className="lens-label"><small>LIVE SPECIMEN</small><strong>AA–01</strong></div>
+        <div className="lens-label"><small>LIVE SPECIMEN</small><strong>{code}</strong></div>
       </div>
       <span className="model-node node-one" />
       <span className="model-node node-two" />
@@ -662,6 +493,10 @@ function JellySculpture() {
     </div>
   );
 }
+
+// Simple world silhouette path for the biome map
+const WORLD_PATH = "M60,120 L100,90 L150,80 L200,95 L240,70 L300,85 L350,65 L420,80 L480,70 L540,95 L600,90 L660,110 L720,100 L760,130 L740,170 L700,190 L680,230 L650,260 L610,290 L560,310 L520,330 L480,350 L450,380 L420,400 L380,390 L350,360 L320,330 L280,310 L240,330 L200,320 L170,290 L150,260 L130,230 L110,200 L90,180 L70,160 L50,140 Z M800,80 L860,95 L900,120 L920,160 L900,210 L860,250 L820,270 L780,250 L760,210 L770,160 L780,120 Z M250,420 L290,410 L330,430 L320,480 L280,500 L240,480 Z M530,420 L580,410 L620,430 L600,470 L560,490 L520,470 Z M690,400 L740,390 L760,430 L720,460 L680,440 Z";
+const WORLD_PATH_2 = "M280,120 L320,100 L360,105 L390,125 L410,150 L390,180 L350,190 L320,180 L290,160 Z M620,140 L660,130 L690,150 L700,180 L680,210 L650,220 L630,200 L610,170 Z M440,130 L470,120 L500,135 L510,160 L490,180 L460,175 L440,160 Z";
 
 type ChatMessage = { role: "user" | "ai"; text: string; speciesIndex?: number };
 
@@ -671,6 +506,7 @@ export default function App() {
   const cursorDotRef = useRef<HTMLDivElement>(null);
   const cursorRingRef = useRef<HTMLDivElement>(null);
   const audioRef = useRef<{ context: AudioContext; gain: GainNode; oscillators: OscillatorNode[]; } | null>(null);
+
   const [progress, setProgress] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
@@ -690,11 +526,19 @@ export default function App() {
   const [compareOpen, setCompareOpen] = useState(false);
   const [compareA, setCompareA] = useState(0);
   const [compareB, setCompareB] = useState(1);
+  const [sliderPos, setSliderPos] = useState(50);
 
+  // New state
+  const [specimenIndex, setSpecimenIndex] = useState(0);
+  const [activeBiome, setActiveBiome] = useState(biomeDots[0].id);
+  const [activeFoodTier, setActiveFoodTier] = useState(0);
+  const [fieldClock, setFieldClock] = useState("");
+
+  // AI
   const [aiOpen, setAiOpen] = useState(false);
   const [aiInput, setAiInput] = useState("");
   const [aiMessages, setAiMessages] = useState<ChatMessage[]>([
-    { role: "ai", text: "Welcome to Wildform Intelligence. Ask me about any species in the archive, an extinct animal, or a field note." },
+    { role: "ai", text: "Welcome to Wildform Intelligence. Ask me about any species, extinct animal, biome, or field note." },
   ]);
   const [aiLoading, setAiLoading] = useState(false);
 
@@ -708,9 +552,24 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [searchQuery]);
 
+  useEffect(() => { setArchivePage(0); }, [debouncedQuery, habitat]);
+
+  // Live clock based on active biome longitude
   useEffect(() => {
-    setArchivePage(0);
-  }, [debouncedQuery, habitat]);
+    const updateClock = () => {
+      const biome = biomeDots.find((b) => b.id === activeBiome) || biomeDots[0];
+      const utc = Date.now() + new Date().getTimezoneOffset() * 60000;
+      const local = new Date(utc + (biome.lon / 15) * 3600000);
+      const hh = String(local.getHours()).padStart(2, "0");
+      const mm = String(local.getMinutes()).padStart(2, "0");
+      const hour = local.getHours();
+      const phase = hour < 5 ? "NIGHT" : hour < 8 ? "DAWN" : hour < 18 ? "DAY" : hour < 21 ? "DUSK" : "NIGHT";
+      setFieldClock(`${biome.label.toUpperCase()} · ${hh}:${mm} LOCAL · ${phase}`);
+    };
+    updateClock();
+    const interval = window.setInterval(updateClock, 30_000);
+    return () => window.clearInterval(interval);
+  }, [activeBiome]);
 
   const filteredSpecies = species.filter((animal) => {
     if (habitat !== "All" && animal.habitat !== habitat) return false;
@@ -816,6 +675,7 @@ export default function App() {
     if (b === a) b = (b + 1) % species.length;
     setCompareA(a);
     setCompareB(b);
+    setSliderPos(50);
     setCompareOpen(true);
     playTone(300);
   };
@@ -827,18 +687,28 @@ export default function App() {
   const detailsA = speciesDetails[speciesA.scientific] || { diet: "—", lifespan: "—", size: "—", activity: "—", fact: "—" };
   const detailsB = speciesDetails[speciesB.scientific] || { diet: "—", lifespan: "—", size: "—", activity: "—", fact: "—" };
 
-  const askAI = async () => {
-    const q = aiInput.trim();
+  const specimen = featuredSpecimens[specimenIndex];
+  const biome = biomeDots.find((b) => b.id === activeBiome) || biomeDots[0];
+  const foodTier = foodWebNodes[activeFoodTier];
+
+  const openSpeciesByName = (name: string) => {
+    const idx = species.findIndex((s) => s.name.toLowerCase() === name.toLowerCase());
+    if (idx !== -1) setSelectedSpecies(idx);
+  };
+
+  // ─── AI ask handler ─────────────────────────────────────
+  const askAI = async (preset?: string) => {
+    const q = (preset ?? aiInput).trim();
     if (!q || aiLoading) return;
     setAiMessages((m) => [...m, { role: "user", text: q }]);
-    setAiInput("");
+    if (!preset) setAiInput("");
     setAiLoading(true);
     const lower = q.toLowerCase();
 
     if (/^(hi|hello|hey|yo|help|what can you do)\b/i.test(lower)) {
       setAiMessages((m) => [...m, {
         role: "ai",
-        text: "Hello! I am Wildform Intelligence. I know every creature in the 100-species archive, the 16 extinct species in Memoriam, and all Field Notes articles.\n\nTry asking:\n• Tell me about the snow leopard\n• Which animals are critically endangered?\n• What ocean animals live here?\n• Why did the thylacine go extinct?\n• Give me a random animal"
+        text: "Hello! I am Wildform Intelligence. I know all 100 living species, 16 extinct species, 12 biomes, food web chains, and Field Notes.\n\nTry:\n• Tell me about the snow leopard\n• Compare cheetah and leopard\n• Largest / smallest / fastest animal\n• Which animals are critically endangered?\n• Why did the thylacine go extinct?\n• Ocean / Land / Air / Wetlands species\n• Random animal"
       }]);
       setAiLoading(false);
       return;
@@ -849,38 +719,77 @@ export default function App() {
       const s = species[idx];
       const d = speciesDetails[s.scientific];
       setAiMessages((m) => [...m, {
-        role: "ai",
-        speciesIndex: idx,
+        role: "ai", speciesIndex: idx,
         text: `${s.name} (${s.scientific})\nHabitat: ${s.habitat} · Range: ${s.region}\nStatus: ${s.status}\nDiet: ${d?.diet ?? "—"} · Lifespan: ${d?.lifespan ?? "—"} · Size: ${d?.size ?? "—"}\nFact: ${d?.fact ?? "—"}`
       }]);
       setAiLoading(false);
       return;
     }
 
-    let matchedIndex = species.findIndex((s) =>
-      lower.includes(s.name.toLowerCase()) || lower.includes(s.scientific.toLowerCase())
-    );
+    // Compare two species
+    if (lower.includes("compare")) {
+      const names = species.map((s) => s.name.toLowerCase()).filter((name) => lower.includes(name));
+      if (names.length >= 2) {
+        const a = species.find((s) => s.name.toLowerCase() === names[0])!;
+        const b = species.find((s) => s.name.toLowerCase() === names[1])!;
+        const da = speciesDetails[a.scientific];
+        const db = speciesDetails[b.scientific];
+        setAiMessages((m) => [...m, {
+          role: "ai",
+          text: `Comparison: ${a.name} vs ${b.name}\n\n${a.name} (${a.scientific})\n• Habitat: ${a.habitat} · ${a.region}\n• Status: ${a.status}\n• Diet: ${da?.diet ?? "—"}\n• Lifespan: ${da?.lifespan ?? "—"}\n• Size: ${da?.size ?? "—"}\n\n${b.name} (${b.scientific})\n• Habitat: ${b.habitat} · ${b.region}\n• Status: ${b.status}\n• Diet: ${db?.diet ?? "—"}\n• Lifespan: ${db?.lifespan ?? "—"}\n• Size: ${db?.size ?? "—"}\n\nTip: use "Compare two species" in the Species archive to see them side-by-side with the split slider.`
+        }]);
+        setAiLoading(false);
+        return;
+      }
+      setAiMessages((m) => [...m, { role: "ai", text: "Name two species to compare, e.g. 'compare cheetah and lion' or 'compare blue whale and orca'." }]);
+      setAiLoading(false);
+      return;
+    }
+
+    // Superlatives
+    if (lower.includes("largest") || lower.includes("biggest")) {
+      setAiMessages((m) => [...m, {
+        role: "ai", speciesIndex: species.findIndex((s) => s.name === "Blue whale"),
+        text: "The largest animal in the archive—and the largest known to have ever lived—is the Blue whale (Balaenoptera musculus), reaching up to 30 metres. The largest fish is the Whale shark (Rhincodon typus), up to 14 m."
+      }]);
+      setAiLoading(false);
+      return;
+    }
+    if (lower.includes("smallest")) {
+      setAiMessages((m) => [...m, {
+        role: "ai", speciesIndex: species.findIndex((s) => s.name === "Bee hummingbird"),
+        text: "The smallest bird in the archive is the Bee hummingbird (Mellisuga helenae), only 5–6 cm long and lighter than a coin."
+      }]);
+      setAiLoading(false);
+      return;
+    }
+    if (lower.includes("fastest")) {
+      setAiMessages((m) => [...m, {
+        role: "ai", speciesIndex: species.findIndex((s) => s.name === "Cheetah"),
+        text: "The fastest land animal is the Cheetah (Acinonyx jubatus), reaching around 100 km/h in short bursts. In the air, the peregrine falcon is fastest in a dive (not in this archive)."
+      }]);
+      setAiLoading(false);
+      return;
+    }
+
+    // Direct species match
+    let matchedIndex = species.findIndex((s) => lower.includes(s.name.toLowerCase()) || lower.includes(s.scientific.toLowerCase()));
     if (matchedIndex === -1) {
-      matchedIndex = species.findIndex((s) => {
-        const words = s.name.toLowerCase().split(" ");
-        return words.some((w) => w.length > 3 && lower.includes(w));
-      });
+      matchedIndex = species.findIndex((s) => s.name.toLowerCase().split(" ").some((w) => w.length > 3 && lower.includes(w)));
     }
     if (matchedIndex !== -1) {
       const s = species[matchedIndex];
       const d = speciesDetails[s.scientific];
       setAiMessages((m) => [...m, {
-        role: "ai",
-        speciesIndex: matchedIndex,
+        role: "ai", speciesIndex: matchedIndex,
         text: `${s.name} (${s.scientific})\nHabitat: ${s.habitat} · Range: ${s.region}\nStatus: ${s.status}\nDiet: ${d?.diet ?? "—"} · Lifespan: ${d?.lifespan ?? "—"} · Size: ${d?.size ?? "—"}\nActivity: ${d?.activity ?? "—"}\nFact: ${d?.fact ?? "—"}\n\nClick "Open full field profile" below.`
       }]);
       setAiLoading(false);
       return;
     }
 
-    const extinctMatch = extinctSpecies.find((e) =>
-      lower.includes(e.name.toLowerCase()) || lower.includes(e.scientific.toLowerCase())
-    );
+    // Extinct match
+    const extinctMatch = extinctSpecies.find((e) => lower.includes(e.name.toLowerCase()) || lower.includes(e.scientific.toLowerCase()));
     if (extinctMatch) {
       setAiMessages((m) => [...m, {
         role: "ai",
@@ -890,6 +799,18 @@ export default function App() {
       return;
     }
 
+    // Biome match
+    const biomeMatch = biomeDots.find((b) => lower.includes(b.label.toLowerCase()));
+    if (biomeMatch) {
+      setAiMessages((m) => [...m, {
+        role: "ai",
+        text: `${biomeMatch.label} (${biomeMatch.habitat})\n${biomeMatch.note}\nSpecies: ${biomeMatch.species.join(", ")}\n\nScroll to the Biome Map section and select this dot to explore.`
+      }]);
+      setAiLoading(false);
+      return;
+    }
+
+    // Categories
     if (lower.includes("extinct") || lower.includes("memoriam")) {
       const list = extinctSpecies.map((e) => `• ${e.name} (${e.year})`).join("\n");
       setAiMessages((m) => [...m, { role: "ai", text: `In Memoriam lists ${extinctSpecies.length} extinct species:\n${list}` }]);
@@ -897,8 +818,8 @@ export default function App() {
       return;
     }
     if (lower.includes("endangered") || lower.includes("critically")) {
-      const list = species.filter((s) => /endangered|critically/i.test(s.status)).slice(0, 12).map((s) => `• ${s.name} (${s.status})`).join("\n");
-      setAiMessages((m) => [...m, { role: "ai", text: `Endangered / critically endangered species in the archive:\n${list}` }]);
+      const list = species.filter((s) => /endangered|critically/i.test(s.status)).slice(0, 14).map((s) => `• ${s.name} (${s.status})`).join("\n");
+      setAiMessages((m) => [...m, { role: "ai", text: `Endangered / critically endangered species:\n${list}` }]);
       setAiLoading(false);
       return;
     }
@@ -906,12 +827,13 @@ export default function App() {
     const foundHabitat = habitats.find((h) => lower.includes(h));
     if (foundHabitat) {
       const cap = foundHabitat.charAt(0).toUpperCase() + foundHabitat.slice(1);
-      const list = species.filter((s) => s.habitat === cap).slice(0, 12).map((s) => `• ${s.name}`).join("\n");
+      const list = species.filter((s) => s.habitat === cap).slice(0, 14).map((s) => `• ${s.name}`).join("\n");
       setAiMessages((m) => [...m, { role: "ai", text: `${cap} species in the archive:\n${list}\n\nUse the ${cap} filter in the Species archive to see all of them.` }]);
       setAiLoading(false);
       return;
     }
 
+    // Wikipedia fallback
     setAiMessages((m) => [...m, { role: "ai", text: "Searching field records..." }]);
     try {
       const wikiQuery = q.replace(/tell me about|what is|who is|information on|facts about/gi, "").trim();
@@ -931,10 +853,16 @@ export default function App() {
     } catch {
       setAiMessages((m) => [...m.slice(0, -1), {
         role: "ai",
-        text: `I could not find "${q}" in the archive or Wikipedia. Try a species name (snow leopard, blue whale, gharial, thylacine), or ask: "endangered species", "ocean animals", "extinct", or "random animal".`
+        text: `I could not find "${q}" in the archive or Wikipedia. Try: "snow leopard", "compare cheetah and lion", "largest animal", "extinct species", "ocean animals", or "random animal".`
       }]);
     }
     setAiLoading(false);
+  };
+
+  // Split slider drag handler
+  const onSliderMove = (clientX: number, rect: DOMRect) => {
+    const pct = Math.min(100, Math.max(0, ((clientX - rect.left) / rect.width) * 100));
+    setSliderPos(pct);
   };
 
   return (
@@ -942,27 +870,24 @@ export default function App() {
       <div className="cursor-dot" ref={cursorDotRef} />
       <div className="cursor-ring" ref={cursorRingRef}><span>VIEW</span></div>
       <div className="page-progress" />
+
       <nav className="nav-shell" aria-label="Main navigation">
-        <button className="brand" onClick={() => goTo("home")} aria-label="Wildform home">
-          <span className="brand-mark"><i /><i /><i /></span>WILDFORM
-        </button>
+        <button className="brand" onClick={() => goTo("home")} aria-label="Wildform home"><span className="brand-mark"><i /><i /><i /></span>WILDFORM</button>
         <div className={`nav-links ${menuOpen ? "is-open" : ""}`}>
           <button onClick={() => goTo("film")}>Field film</button>
           <button onClick={() => goTo("specimen")}>Specimen 01</button>
+          <button onClick={() => goTo("biomes")}>Biomes</button>
           <button onClick={() => goTo("archive")}>Species</button>
           <button onClick={() => goTo("memoriam")}>Memoriam</button>
           <button onClick={() => goTo("quiz")}>Quiz</button>
         </div>
-        <button className="random-species-btn" onClick={openRandomSpecies} aria-label="Open a random species" title="Surprise me">
-          <ShuffleIcon />
-        </button>
-        <button className={`sound-toggle ${soundOn ? "is-on" : ""}`} onClick={toggleSound} aria-label={soundOn ? "Turn ambient sound off" : "Turn ambient sound on"}>
-          <span /><span /><span /><i>{soundOn ? "Sound on" : "Sound off"}</i>
-        </button>
-        <button className="menu-button" onClick={() => setMenuOpen((open) => !open)} aria-label="Toggle navigation" aria-expanded={menuOpen}>
-          <span /><span />
-        </button>
+        <button className="random-species-btn" onClick={openRandomSpecies} aria-label="Open a random species" title="Surprise me"><ShuffleIcon /></button>
+        <button className={`sound-toggle ${soundOn ? "is-on" : ""}`} onClick={toggleSound} aria-label={soundOn ? "Turn ambient sound off" : "Turn ambient sound on"}><span /><span /><span /><i>{soundOn ? "Sound on" : "Sound off"}</i></button>
+        <button className="menu-button" onClick={() => setMenuOpen((open) => !open)} aria-label="Toggle navigation" aria-expanded={menuOpen}><span /><span /></button>
       </nav>
+
+      {/* 6 — Live Field Clock */}
+      {fieldClock && <div className="field-clock"><i />{fieldClock}</div>}
 
       <section className="hero" id="home">
         <div className="hero-image" style={{ backgroundImage: `url(${leopard})` }} role="img" aria-label="African leopard resting in low light" />
@@ -1003,28 +928,104 @@ export default function App() {
         </div>
       </section>
 
+      {/* 2 — Interactive Specimen Selector */}
       <section className="specimen" id="specimen" onMouseMove={(event) => { const rect = event.currentTarget.getBoundingClientRect(); const x = (event.clientX - rect.left) / rect.width - 0.5; const y = (event.clientY - rect.top) / rect.height - 0.5; event.currentTarget.style.setProperty("--look-x", `${x * 12}deg`); event.currentTarget.style.setProperty("--look-y", `${y * -10}deg`); event.currentTarget.style.setProperty("--glow-x", `${65 + x * 18}%`); event.currentTarget.style.setProperty("--glow-y", `${50 + y * 18}%`); }} onMouseLeave={(event) => { event.currentTarget.style.setProperty("--look-x", "0deg"); event.currentTarget.style.setProperty("--look-y", "0deg"); event.currentTarget.style.setProperty("--glow-x", "72%"); event.currentTarget.style.setProperty("--glow-y", "50%"); }}>
         <div className="specimen-noise" />
         <div className="specimen-copy">
           <p className="eyebrow"><span>02</span> Living sculpture</p>
-          <h2>Built to<br /><em>drift.</em></h2>
-          <p className="specimen-description">No brain. No heart. Yet every pulse is precise. Rotate your perspective and discover a form refined over 500 million years.</p>
-          <div className="specimen-facts"><div><span>01</span><p>DEPTH</p><strong>200m</strong></div><div><span>02</span><p>WATER</p><strong>95%</strong></div><div><span>03</span><p>AGE</p><strong>500m yr</strong></div></div>
+          <h2>{specimen.title}<br /><em>{specimen.em}</em></h2>
+          <p className="specimen-description">{specimen.description}</p>
+          <div className="specimen-facts">
+            <div><span>01</span><p>DEPTH</p><strong>{specimen.depth}</strong></div>
+            <div><span>02</span><p>WATER</p><strong>{specimen.water}</strong></div>
+            <div><span>03</span><p>AGE</p><strong>{specimen.age}</strong></div>
+          </div>
+          <div className="specimen-tabs" role="tablist" aria-label="Choose featured specimen">
+            {featuredSpecimens.map((s, i) => (
+              <button key={s.key} className={i === specimenIndex ? "active" : ""} onClick={() => { setSpecimenIndex(i); playTone(360 + i * 40); }}>{s.label}</button>
+            ))}
+          </div>
         </div>
-        <JellySculpture />
+        <JellySculpture image={specimen.image} code={specimen.code} />
         <div className="specimen-index"><span>PL–004</span><span>SCYPHOZOA</span><span>∞ DRIFT</span></div>
         <p className="drag-note">MOVE YOUR CURSOR<br />TO SHIFT PERSPECTIVE</p>
       </section>
 
+      {/* 4 — Biome Map */}
+      <section className="biome-section" id="biomes" aria-label="Interactive biome map">
+        <div className="biome-head">
+          <div>
+            <p className="eyebrow"><span>04</span> Biosphere atlas</p>
+            <h2>Every place has<br /><em>its own wild.</em></h2>
+          </div>
+          <p>Click a pulsing dot to jump between real regions of the planet and the species that live there.</p>
+        </div>
+        <div className="biome-layout">
+          <div className="biome-map">
+            <svg className="world-svg" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+              <path d={WORLD_PATH} fill="rgba(168,196,156,.12)" stroke="rgba(168,196,156,.28)" strokeWidth="1.2" />
+              <path d={WORLD_PATH_2} fill="rgba(168,196,156,.1)" stroke="rgba(168,196,156,.22)" strokeWidth="1" />
+            </svg>
+            {biomeDots.map((dot) => {
+              const p = projectToPercent(dot.lat, dot.lon);
+              return (
+                <button
+                  key={dot.id}
+                  className={`biome-dot ${dot.id === activeBiome ? "active" : ""}`}
+                  style={{ left: `${p.x}%`, top: `${p.y}%` }}
+                  data-label={dot.label}
+                  aria-label={`Explore ${dot.label}`}
+                  onClick={() => { setActiveBiome(dot.id); playTone(420); }}
+                />
+              );
+            })}
+          </div>
+          <div className="biome-panel">
+            <small>{biome.habitat.toUpperCase()} · {biome.lat.toFixed(1)}°, {biome.lon.toFixed(1)}°</small>
+            <h3>{biome.label}</h3>
+            <p>{biome.note}</p>
+            <div className="biome-species-list">
+              {biome.species.map((name) => (
+                <button key={name} onClick={() => openSpeciesByName(name)}>{name}</button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3 — Food Web */}
+      <section className="foodweb-section" id="foodweb" aria-label="Food web">
+        <div className="foodweb-head">
+          <p className="eyebrow"><span>05</span> Trophic map</p>
+          <h2>Energy moves<br /><em>in circles.</em></h2>
+          <p>Every ecosystem is a chain of transfer: sunlight becomes plankton, plankton becomes fish, fish becomes predator. Select a tier to trace a real chain.</p>
+        </div>
+        <div className="foodweb-grid">
+          {foodWebNodes.map((node, i) => (
+            <button key={node.tier} className={`foodweb-node ${i === activeFoodTier ? "active" : ""}`} onClick={() => { setActiveFoodTier(i); playTone(360 + i * 40); }}>
+              <small>{node.tier}</small>
+              <h3>{node.title}</h3>
+              <p>{node.body}</p>
+            </button>
+          ))}
+        </div>
+        <div className="foodweb-chain">
+          {foodTier.chain.map((step, i) => (
+            <Fragment key={step}>
+              <span>{step}</span>
+              {i < foodTier.chain.length - 1 && <i>→</i>}
+            </Fragment>
+          ))}
+        </div>
+      </section>
+
       <section className="archive" id="archive">
         <div className="archive-intro">
-          <div><p className="eyebrow"><span>03</span> Living archive</p><h2>One planet.<br /><em>Infinite forms.</em></h2></div>
+          <div><p className="eyebrow"><span>06</span> Living archive</p><h2>One planet.<br /><em>Infinite forms.</em></h2></div>
           <div className="archive-controls">
             <p>Explore a growing field index of creatures from mountain peaks to the deepest open water.</p>
             <div className="species-search">
-              <span className="search-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-              </span>
+              <span className="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></span>
               <input type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Search by name, region, or status…" aria-label="Search species" autoComplete="off" />
               {searchQuery && (<button className="search-clear" onClick={() => setSearchQuery("")} aria-label="Clear search">×</button>)}
             </div>
@@ -1038,9 +1039,7 @@ export default function App() {
         </div>
 
         <button className="species-of-day" onClick={() => { setSelectedSpecies(speciesOfDayIndex); playTone(340); }} aria-label={`Open field profile for ${species[speciesOfDayIndex].name}, species of the day`}>
-          <div className="species-of-day-image">
-            <SafeImage src={species[speciesOfDayIndex].image} alt={`${species[speciesOfDayIndex].name} — ${species[speciesOfDayIndex].region}`} />
-          </div>
+          <div className="species-of-day-image"><SafeImage src={species[speciesOfDayIndex].image} alt={`${species[speciesOfDayIndex].name} — ${species[speciesOfDayIndex].region}`} /></div>
           <div className="species-of-day-body">
             <p className="species-of-day-kicker"><span>SPECIES OF THE DAY</span><i>{String(speciesOfDayIndex + 1).padStart(2, "0")} / {String(species.length).padStart(2, "0")}</i></p>
             <h3>{species[speciesOfDayIndex].name}</h3>
@@ -1084,14 +1083,12 @@ export default function App() {
 
       <section className="quiz-section" id="quiz">
         <div className="quiz-visual">
-          <div className="quiz-image">
-            <SafeImage src={species[33].image} alt={`${species[33].name} — ${species[33].region}`} />
-          </div>
+          <div className="quiz-image"><SafeImage src={species[33].image} alt={`${species[33].name} — ${species[33].region}`} /></div>
           <div className="quiz-image-overlay" />
           <p>FIELD TEST / 01</p><span>TEST YOUR INSTINCTS</span>
         </div>
         <div className="quiz-shell">
-          <p className="eyebrow"><span>04</span> Field intelligence</p>
+          <p className="eyebrow"><span>07</span> Field intelligence</p>
           {!quizComplete ? (
             <>
               <div className="quiz-progress"><span style={{ transform: `scaleX(${(quizStep + 1) / activeQuiz.length})` }} /></div>
@@ -1129,9 +1126,10 @@ export default function App() {
         </div>
       </section>
 
+      {/* Memoriam + 8 Vertical Timeline */}
       <section className="memoriam" id="memoriam" aria-label="Extinction memorial">
         <div className="memoriam-intro">
-          <p className="eyebrow"><span>05</span> In memoriam</p>
+          <p className="eyebrow"><span>08</span> In memoriam</p>
           <h2>The species<br />we will <em>never see again.</em></h2>
           <p className="memoriam-lede">Extinction is forever. These creatures were not lost to time — every one of them disappeared within the reach of human history. The dates below are the last known confirmed sighting of each species.</p>
         </div>
@@ -1153,24 +1151,26 @@ export default function App() {
           ))}
           <div className="memoriam-endcap" aria-hidden="true"><span>·</span><p>{String(extinctSpecies.length).padStart(2, "0")} LOST · THIS IS A PARTIAL LIST</p></div>
         </div>
+
+        {/* Vertical extinction timeline */}
+        <div className="memoriam-timeline" aria-label="Extinction timeline by year">
+          {[...extinctSpecies].sort((a, b) => Number(a.year) - Number(b.year)).map((item) => (
+            <Fragment key={`tick-${item.scientific}`}>
+              <div className="memoriam-tick">{item.year}</div>
+              <div className="memoriam-tick-info"><strong>{item.name}</strong><span>{item.region} · {item.scientific}</span></div>
+            </Fragment>
+          ))}
+        </div>
+
         <p className="memoriam-footer">Extinction rates today are estimated at <strong>100–1,000×</strong> the natural background rate.</p>
       </section>
 
       <section className="journal" id="journal">
-        <p className="eyebrow"><span>06</span> Field notes</p>
+        <p className="eyebrow"><span>09</span> Field notes</p>
         <div className="journal-heading"><h2>Every creature<br />holds a <em>story.</em></h2><p>Stories from the edge of the known world, told through science, cinema, and digital craft.</p></div>
         <div className="journal-list">
           {fieldNotes.map((note, index) => (
-            <article
-              key={note.id}
-              className="journal-card"
-              role="button"
-              tabIndex={0}
-              aria-label={`Read ${note.title} ${note.subtitle}`}
-              onClick={() => { setOpenNote(note); playTone(390); }}
-              onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") setOpenNote(note); }}
-              style={{ animationDelay: `${index * 0.05}s` }}
-            >
+            <article key={note.id} className="journal-card" role="button" tabIndex={0} aria-label={`Read ${note.title} ${note.subtitle}`} onClick={() => { setOpenNote(note); playTone(390); }} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") setOpenNote(note); }} style={{ animationDelay: `${index * 0.05}s` }}>
               <div><SafeImage src={note.image} alt={note.label} /></div>
               <p>{note.species.toUpperCase()} · {note.readTime.toUpperCase()}</p>
               <h3>{note.title} {note.subtitle}</h3>
@@ -1182,6 +1182,7 @@ export default function App() {
 
       <footer><p>WILDFORM / DIGITAL NATURAL HISTORY</p><p>MADE FOR THE CURIOUS</p></footer>
 
+      {/* Species modal */}
       {selectedSpecies !== null && (
         <div className="species-modal" role="dialog" aria-modal="true" aria-label={`${species[selectedSpecies].name} field profile`} onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedSpecies(null); }}>
           <div className="modal-panel">
@@ -1217,24 +1218,17 @@ export default function App() {
         </div>
       )}
 
+      {/* Story modal */}
       {openNote && (
         <div className="story-modal" role="dialog" aria-modal="true" aria-label={`${openNote.title} article`} onMouseDown={(event) => { if (event.target === event.currentTarget) setOpenNote(null); }}>
           <article className="story-panel">
             <button className="story-close" onClick={() => setOpenNote(null)} aria-label="Close article"><span /><span /></button>
             <header className="story-hero">
               <SafeImage src={openNote.image} alt={openNote.label} />
-              <div>
-                <p>{openNote.label}</p>
-                <h2>{openNote.title}<br /><em>{openNote.subtitle}</em></h2>
-                <span>Words from the field · {openNote.readTime}</span>
-              </div>
+              <div><p>{openNote.label}</p><h2>{openNote.title}<br /><em>{openNote.subtitle}</em></h2><span>Words from the field · {openNote.readTime}</span></div>
             </header>
             <div className="story-body">
-              <aside>
-                <p>SPECIES</p><strong>{openNote.species}</strong>
-                <p>REGION</p><strong>{openNote.region}</strong>
-                <p>STATUS</p><strong>{openNote.status}</strong>
-              </aside>
+              <aside><p>SPECIES</p><strong>{openNote.species}</strong><p>REGION</p><strong>{openNote.region}</strong><p>STATUS</p><strong>{openNote.status}</strong></aside>
               <div className="story-copy">
                 <p className="story-lead">{openNote.lead}</p>
                 <p>{openNote.paragraphs[0]}</p>
@@ -1242,11 +1236,8 @@ export default function App() {
                 <p>{openNote.paragraphs[1]}</p>
                 <blockquote>“{openNote.quote}”</blockquote>
                 <p>{openNote.paragraphs[2]}</p>
-
                 <section className="learning-chapter">
-                  <p>ECOSYSTEM LESSON 01</p>
-                  <h3>{openNote.lesson1Title}</h3>
-                  <p>{openNote.lesson1Body}</p>
+                  <p>ECOSYSTEM LESSON 01</p><h3>{openNote.lesson1Title}</h3><p>{openNote.lesson1Body}</p>
                   <div className="learning-diagram">
                     {openNote.lesson1Steps.map(([num, title, body], idx) => (
                       <Fragment key={num}>
@@ -1256,38 +1247,22 @@ export default function App() {
                     ))}
                   </div>
                 </section>
-
                 <section className="learning-chapter">
-                  <p>ECOSYSTEM LESSON 02</p>
-                  <h3>{openNote.lesson2Title}</h3>
-                  <p>{openNote.lesson2Body}</p>
-                  <ul>
-                    {openNote.lesson2List.map(([label, body]) => (
-                      <li key={label}><span>{label}</span> {body}</li>
-                    ))}
-                  </ul>
+                  <p>ECOSYSTEM LESSON 02</p><h3>{openNote.lesson2Title}</h3><p>{openNote.lesson2Body}</p>
+                  <ul>{openNote.lesson2List.map(([label, body]) => (<li key={label}><span>{label}</span> {body}</li>))}</ul>
                 </section>
-
                 <section className="field-glossary">
                   <p>FIELD GLOSSARY</p>
-                  <div>
-                    {openNote.glossary.map(([title, body], i) => (
-                      <article key={title}><span>0{i + 1}</span><h4>{title}</h4><p>{body}</p></article>
-                    ))}
-                  </div>
+                  <div>{openNote.glossary.map(([title, body], i) => (<article key={title}><span>0{i + 1}</span><h4>{title}</h4><p>{body}</p></article>))}</div>
                 </section>
-
-                <div className="story-facts">
-                  {openNote.facts.map(([value, label]) => (
-                    <div key={label}><span>{value}</span><p>{label}</p></div>
-                  ))}
-                </div>
+                <div className="story-facts">{openNote.facts.map(([value, label]) => (<div key={label}><span>{value}</span><p>{label}</p></div>))}</div>
               </div>
             </div>
           </article>
         </div>
       )}
 
+      {/* Compare modal with 5 Split Slider */}
       {compareOpen && (
         <div className="compare-modal" role="dialog" aria-modal="true" aria-label="Compare two species" onMouseDown={(event) => { if (event.target === event.currentTarget) setCompareOpen(false); }}>
           <div className="compare-panel">
@@ -1296,15 +1271,30 @@ export default function App() {
               <p className="compare-eyebrow">FIELD COMPARISON</p>
               <h2>Two creatures, <em>side by side.</em></h2>
             </header>
+
+            <div
+              className="compare-slider-wrap"
+              onPointerMove={(e) => { if (e.buttons === 1) onSliderMove(e.clientX, e.currentTarget.getBoundingClientRect()); }}
+              onPointerDown={(e) => onSliderMove(e.clientX, e.currentTarget.getBoundingClientRect())}
+            >
+              <div className="compare-slider-img"><SafeImage src={speciesB.image} alt={speciesB.name} /></div>
+              <div className="compare-slider-overlay" style={{ width: `${sliderPos}%` }}>
+                <div className="compare-slider-img" style={{ width: `${100 / (sliderPos / 100 || 1)}%` }}><SafeImage src={speciesA.image} alt={speciesA.name} /></div>
+              </div>
+              <div className="compare-slider-handle" style={{ left: `${sliderPos}%` }}>↔</div>
+              <div className="compare-slider-labels">
+                <span>{speciesA.name}</span>
+                <span>{speciesB.name}</span>
+              </div>
+            </div>
+
             <div className="compare-grid">
               <div className="compare-column">
-                <label className="compare-select-wrap">
-                  <span className="compare-select-label">SPECIMEN A</span>
+                <label className="compare-select-wrap"><span className="compare-select-label">SPECIMEN A</span>
                   <select className="compare-select" value={compareA} onChange={(event) => setCompareA(Number(event.target.value))} aria-label="Select first species">
                     {species.map((s, i) => <option key={s.scientific} value={i}>{s.name}</option>)}
                   </select>
                 </label>
-                <div className="compare-image"><SafeImage src={speciesA.image} alt={`${speciesA.name} — ${speciesA.region}`} /></div>
                 <h3 className="compare-name">{speciesA.name}</h3>
                 <p className="compare-sci">{speciesA.scientific}</p>
                 <dl className="compare-data">
@@ -1321,13 +1311,11 @@ export default function App() {
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M7 4 3 8l4 4" /><path d="M3 8h13a4 4 0 0 1 4 4v0" /><path d="m17 20 4-4-4-4" /><path d="M21 16H8a4 4 0 0 1-4-4v0" /></svg>
               </button>
               <div className="compare-column">
-                <label className="compare-select-wrap">
-                  <span className="compare-select-label">SPECIMEN B</span>
+                <label className="compare-select-wrap"><span className="compare-select-label">SPECIMEN B</span>
                   <select className="compare-select" value={compareB} onChange={(event) => setCompareB(Number(event.target.value))} aria-label="Select second species">
                     {species.map((s, i) => <option key={s.scientific} value={i}>{s.name}</option>)}
                   </select>
                 </label>
-                <div className="compare-image"><SafeImage src={speciesB.image} alt={`${speciesB.name} — ${speciesB.region}`} /></div>
                 <h3 className="compare-name">{speciesB.name}</h3>
                 <p className="compare-sci">{speciesB.scientific}</p>
                 <dl className="compare-data">
@@ -1345,6 +1333,7 @@ export default function App() {
         </div>
       )}
 
+      {/* 10 AI button + drawer */}
       <button className="ai-toggle" onClick={() => setAiOpen((o) => !o)} aria-label="Open Wildform AI assistant">
         <span>{aiOpen ? "×" : "AI"}</span>
         <em>ASK WILDFORM</em>
@@ -1353,27 +1342,27 @@ export default function App() {
       {aiOpen && (
         <aside className="ai-drawer" aria-label="Wildform AI assistant">
           <header>
-            <div>
-              <p>WILDFORM INTELLIGENCE</p>
-              <h3>Ask about any species</h3>
-            </div>
+            <div><p>WILDFORM INTELLIGENCE</p><h3>Ask about any species</h3></div>
             <button onClick={() => setAiOpen(false)} aria-label="Close AI">×</button>
           </header>
+          <div className="ai-prompts">
+            {["Snow leopard", "Compare cheetah and lion", "Largest animal", "Random animal", "Extinct species", "Ocean species"].map((p) => (
+              <button key={p} onClick={() => { void askAI(p); }}>{p}</button>
+            ))}
+          </div>
           <div className="ai-messages">
             {aiMessages.map((msg, i) => (
               <div key={i} className={`ai-msg ${msg.role}`}>
                 <p style={{ whiteSpace: "pre-line" }}>{msg.text}</p>
                 {msg.speciesIndex !== undefined && (
-                  <button className="ai-open-species" onClick={() => { setSelectedSpecies(msg.speciesIndex!); setAiOpen(false); }}>
-                    Open full field profile →
-                  </button>
+                  <button className="ai-open-species" onClick={() => { setSelectedSpecies(msg.speciesIndex!); setAiOpen(false); }}>Open full field profile →</button>
                 )}
               </div>
             ))}
             {aiLoading && <div className="ai-msg ai"><p>Searching…</p></div>}
           </div>
           <form className="ai-form" onSubmit={(e) => { e.preventDefault(); void askAI(); }}>
-            <input value={aiInput} onChange={(e) => setAiInput(e.target.value)} placeholder="Ask about snow leopard, extinct species…" />
+            <input value={aiInput} onChange={(e) => setAiInput(e.target.value)} placeholder="Ask about snow leopard, compare species…" />
             <button type="submit">→</button>
           </form>
         </aside>

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { getAnimalImage } from "./images";
 
 const leopard =
@@ -7,86 +7,85 @@ const jellyfish =
   "https://images.unsplash.com/photo-1495012379376-194a416fcc5f?auto=format&fit=crop&w=1400&q=90";
 
 const species = [
-  // ── Existing 77 ──
   { name: "Snow leopard", scientific: "Panthera uncia", habitat: "Land", region: "Himalayas", status: "Vulnerable", image: getAnimalImage("Snow leopard") },
   { name: "Humpback whale", scientific: "Megaptera novaeangliae", habitat: "Ocean", region: "Pacific Ocean", status: "Recovering", image: getAnimalImage("Humpback whale") },
   { name: "Eurasian eagle-owl", scientific: "Bubo bubo", habitat: "Air", region: "Northern Eurasia", status: "Stable", image: getAnimalImage("Eurasian eagle-owl") },
   { name: "Bengal tiger", scientific: "Panthera tigris", habitat: "Land", region: "Indian subcontinent", status: "Endangered", image: getAnimalImage("Bengal tiger") },
   { name: "Moon jelly", scientific: "Aurelia aurita", habitat: "Ocean", region: "Open waters", status: "Abundant", image: jellyfish },
   { name: "African leopard", scientific: "Panthera pardus", habitat: "Land", region: "Sub-Saharan Africa", status: "Vulnerable", image: leopard },
-  { name: "Red fox", scientific: "Vulpes vulpes", habitat: "Land", region: "Northern hemisphere", status: "Stable", image: "https://images.unsplash.com/photo-1474511320723-9a56873867b5?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Green sea turtle", scientific: "Chelonia mydas", habitat: "Ocean", region: "Tropical seas", status: "Endangered", image: "https://images.unsplash.com/photo-1576707948881-b485713fbad7?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Reef manta ray", scientific: "Mobula alfredi", habitat: "Ocean", region: "Indo-Pacific", status: "Vulnerable", image: "https://images.unsplash.com/photo-1549132734-353aad5e228c?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Greater flamingo", scientific: "Phoenicopterus roseus", habitat: "Air", region: "Coastal wetlands", status: "Stable", image: "https://images.unsplash.com/photo-1579538613958-4a428b5cb10a?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Poison dart frog", scientific: "Dendrobatidae", habitat: "Wetlands", region: "Central America", status: "Threatened", image: "https://images.unsplash.com/photo-1642279713764-42250d242a21?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Swallowtail butterfly", scientific: "Papilionidae", habitat: "Air", region: "Temperate forest", status: "Monitored", image: "https://images.unsplash.com/photo-1682994058020-ce6bbee189ae?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Masai giraffe", scientific: "Giraffa tippelskirchi", habitat: "Land", region: "East African savanna", status: "Endangered", image: "https://images.unsplash.com/photo-1703934169695-9c91c8bc69c3?auto=format&fit=crop&w=1400&q=88" },
-  { name: "African elephant", scientific: "Loxodonta africana", habitat: "Land", region: "Sub-Saharan Africa", status: "Endangered", image: "https://images.unsplash.com/photo-1720005979515-60f2fa091fad?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Plains zebra", scientific: "Equus quagga", habitat: "Land", region: "Eastern Africa", status: "Near threatened", image: "https://images.unsplash.com/photo-1579172342894-e6d751ec390c?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Cheetah", scientific: "Acinonyx jubatus", habitat: "Land", region: "African grasslands", status: "Vulnerable", image: "https://images.unsplash.com/photo-1642954271221-09021433d387?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Giant Pacific octopus", scientific: "Enteroctopus dofleini", habitat: "Ocean", region: "North Pacific", status: "Data deficient", image: "https://images.unsplash.com/photo-1683163826671-7c79d06088b7?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Bottlenose dolphin", scientific: "Tursiops truncatus", habitat: "Ocean", region: "Temperate seas", status: "Stable", image: "https://images.unsplash.com/photo-1643674427053-49ea437ce6ca?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Grey reef shark", scientific: "Carcharhinus amblyrhynchos", habitat: "Ocean", region: "Coral reefs", status: "Endangered", image: "https://images.unsplash.com/photo-1566812201627-d2ebc5b056f9?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Long-snouted seahorse", scientific: "Hippocampus guttulatus", habitat: "Ocean", region: "Atlantic seagrass", status: "Data deficient", image: "https://images.unsplash.com/photo-1782049466840-33bd6bb84a06?auto=format&fit=crop&w=1400&q=88" },
-  { name: "European brown bear", scientific: "Ursus arctos arctos", habitat: "Land", region: "Northern forests", status: "Protected", image: "https://images.unsplash.com/photo-1604429860647-58a940b46855?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Eurasian lynx", scientific: "Lynx lynx", habitat: "Land", region: "Boreal forest", status: "Recovering", image: "https://images.unsplash.com/photo-1636903773533-84cf46aff23b?auto=format&fit=crop&w=1400&q=88" },
-  { name: "White-tailed deer", scientific: "Odocoileus virginianus", habitat: "Land", region: "North America", status: "Stable", image: "https://images.unsplash.com/photo-1723750981400-27544bc9d06e?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Eastern grey squirrel", scientific: "Sciurus carolinensis", habitat: "Land", region: "Eastern woodlands", status: "Stable", image: "https://images.unsplash.com/photo-1624117190463-b95d30d0278e?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Northern raccoon", scientific: "Procyon lotor", habitat: "Wetlands", region: "North America", status: "Expanding", image: "https://images.unsplash.com/photo-1685491107139-7d7f4f17b3eb?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Scarlet macaw", scientific: "Ara macao", habitat: "Air", region: "Amazon rainforest", status: "Declining", image: "https://images.unsplash.com/photo-1544923408-75c5cef46f14?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Toco toucan", scientific: "Ramphastos toco", habitat: "Air", region: "South America", status: "Stable", image: "https://images.unsplash.com/photo-1699388423083-91ea640a9af8?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Eclectus parrot", scientific: "Eclectus roratus", habitat: "Air", region: "Australasian rainforest", status: "Vulnerable", image: "https://images.unsplash.com/photo-1697789344805-bc64b0874465?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Indian peafowl", scientific: "Pavo cristatus", habitat: "Air", region: "Indian subcontinent", status: "Stable", image: "https://images.unsplash.com/photo-1525124353074-04c2b1a035a3?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Black-and-red broadbill", scientific: "Cymbirhynchus macrorhynchos", habitat: "Air", region: "Southeast Asia", status: "Stable", image: "https://images.unsplash.com/photo-1588715703712-2a8d1b0c9619?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Eastern grey kangaroo", scientific: "Macropus giganteus", habitat: "Land", region: "Eastern Australia", status: "Stable", image: "https://images.unsplash.com/photo-1614398306313-aa5a4c465e9e?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Koala", scientific: "Phascolarctos cinereus", habitat: "Land", region: "Eastern Australia", status: "Vulnerable", image: "https://images.unsplash.com/photo-1786250320508-9c8f3bba1a43?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Polar bear", scientific: "Ursus maritimus", habitat: "Land", region: "Arctic sea ice", status: "Vulnerable", image: "https://images.unsplash.com/photo-1514061842379-da1141f46ab9?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Snowy owl", scientific: "Bubo scandiacus", habitat: "Air", region: "Arctic tundra", status: "Vulnerable", image: "https://images.unsplash.com/photo-1780408584411-37e7e04227bb?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Reindeer", scientific: "Rangifer tarandus", habitat: "Land", region: "Circumpolar tundra", status: "Vulnerable", image: "https://images.unsplash.com/photo-1589659344494-f2f07ecff3ac?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Adélie penguin", scientific: "Pygoscelis adeliae", habitat: "Ocean", region: "Antarctica", status: "Stable", image: "https://images.unsplash.com/photo-1779622899408-8cb7b6c65cac?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Common chameleon", scientific: "Chamaeleo chamaeleon", habitat: "Land", region: "Mediterranean scrub", status: "Stable", image: "https://images.unsplash.com/photo-1573115846435-f287289feb2a?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Green iguana", scientific: "Iguana iguana", habitat: "Land", region: "Central America", status: "Stable", image: "https://images.unsplash.com/photo-1610629651605-0b181ad69aab?auto=format&fit=crop&w=1400&q=88" },
-  { name: "American alligator", scientific: "Alligator mississippiensis", habitat: "Wetlands", region: "Southeastern USA", status: "Recovered", image: "https://images.unsplash.com/photo-1576503205892-b93e3a1881b1?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Asian water monitor", scientific: "Varanus salvator", habitat: "Wetlands", region: "South and Southeast Asia", status: "Stable", image: "https://images.unsplash.com/photo-1717151129315-2b8e50ac0028?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Capybara", scientific: "Hydrochoerus hydrochaeris", habitat: "Wetlands", region: "South America", status: "Stable", image: "https://images.unsplash.com/photo-1700553792546-3fbfc6b6613e?auto=format&fit=crop&w=1400&q=88" },
-  { name: "North American beaver", scientific: "Castor canadensis", habitat: "Wetlands", region: "North America", status: "Stable", image: "https://images.unsplash.com/photo-1537314551123-2d8de5db4415?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Dromedary camel", scientific: "Camelus dromedarius", habitat: "Land", region: "North Africa and Arabia", status: "Domesticated", image: "https://images.unsplash.com/photo-1616599458812-d7c86e0add7e?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Fennec fox", scientific: "Vulpes zerda", habitat: "Land", region: "Sahara Desert", status: "Stable", image: "https://images.unsplash.com/photo-1719433203940-a9329d15d3e9?auto=format&fit=crop&w=1400&q=88" },
-  { name: "California sea lion", scientific: "Zalophus californianus", habitat: "Ocean", region: "Eastern Pacific", status: "Stable", image: "https://images.unsplash.com/photo-1695250436848-7afd4dafaa43?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Southern stingray", scientific: "Hypanus americanus", habitat: "Ocean", region: "Western Atlantic", status: "Near threatened", image: "https://images.unsplash.com/photo-1790684921240-dfabe4d9aa99?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Bornean orangutan", scientific: "Pongo pygmaeus", habitat: "Land", region: "Borneo rainforest", status: "Critically endangered", image: "https://images.unsplash.com/photo-1785246580342-cd6271ce143f?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Brown-throated sloth", scientific: "Bradypus variegatus", habitat: "Land", region: "Central and South America", status: "Stable", image: "https://images.unsplash.com/photo-1604165645922-eb8fdc7d84ee?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Meerkat", scientific: "Suricata suricatta", habitat: "Land", region: "Southern Africa", status: "Stable", image: "https://images.unsplash.com/photo-1759221947594-2b8bdcb05c8d?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Orca", scientific: "Orcinus orca", habitat: "Ocean", region: "Global oceans", status: "Data deficient", image: "https://images.unsplash.com/photo-1721750887731-a0c76043092d?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Spotted hyena", scientific: "Crocuta crocuta", habitat: "Land", region: "Sub-Saharan Africa", status: "Stable", image: "https://images.unsplash.com/photo-1789660635966-46a81131609f?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Southern white rhinoceros", scientific: "Ceratotherium simum", habitat: "Land", region: "Southern Africa", status: "Near threatened", image: "https://images.unsplash.com/photo-1675331157578-a8926d6753b6?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Bighorn sheep", scientific: "Ovis canadensis", habitat: "Land", region: "Western North America", status: "Stable", image: "https://images.unsplash.com/photo-1611029237967-cddfe88cc5c9?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Mountain goat", scientific: "Oreamnos americanus", habitat: "Land", region: "North American ranges", status: "Stable", image: "https://images.unsplash.com/photo-1561805852-68bed6972914?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Alpine ibex", scientific: "Capra ibex", habitat: "Land", region: "European Alps", status: "Recovered", image: "https://images.unsplash.com/photo-1547624822-1bc2e25d0ada?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Red panda", scientific: "Ailurus fulgens", habitat: "Land", region: "Eastern Himalayas", status: "Endangered", image: "https://images.unsplash.com/photo-1683220642973-a4d0ca134714?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Western lowland gorilla", scientific: "Gorilla gorilla gorilla", habitat: "Land", region: "Central African rainforest", status: "Critically endangered", image: "https://images.unsplash.com/photo-1703925154866-231ce27ad92a?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Atlantic puffin", scientific: "Fratercula arctica", habitat: "Air", region: "North Atlantic", status: "Vulnerable", image: "https://images.unsplash.com/photo-1490718720478-364a07a997cd?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Moose", scientific: "Alces alces", habitat: "Wetlands", region: "Northern forests", status: "Stable", image: "https://images.unsplash.com/photo-1698623037967-ce256eb02a54?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Brown pelican", scientific: "Pelecanus occidentalis", habitat: "Air", region: "American coastlines", status: "Recovered", image: "https://images.unsplash.com/photo-1504807836432-616b5ed9c285?auto=format&fit=crop&w=1400&q=88" },
-  { name: "African lion", scientific: "Panthera leo", habitat: "Land", region: "Sub-Saharan Africa", status: "Vulnerable", image: "https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Hippopotamus", scientific: "Hippopotamus amphibius", habitat: "Wetlands", region: "Sub-Saharan Africa", status: "Vulnerable", image: "https://images.unsplash.com/photo-1712642421888-b3de5073231f?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Black rhinoceros", scientific: "Diceros bicornis", habitat: "Land", region: "Eastern and southern Africa", status: "Critically endangered", image: "https://images.unsplash.com/photo-1580661442800-a0c2662cbcbe?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Giant panda", scientific: "Ailuropoda melanoleuca", habitat: "Land", region: "Central China", status: "Vulnerable", image: "https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Harbor seal", scientific: "Phoca vitulina", habitat: "Ocean", region: "Northern coastlines", status: "Stable", image: "https://images.unsplash.com/photo-1633975041923-5a4c5807975a?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Japanese macaque", scientific: "Macaca fuscata", habitat: "Land", region: "Japanese islands", status: "Stable", image: "https://images.unsplash.com/photo-1677030043730-ca16085218a1?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Komodo dragon", scientific: "Varanus komodoensis", habitat: "Land", region: "Indonesian islands", status: "Endangered", image: "https://images.unsplash.com/photo-1590691563977-97e10916647b?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Okapi", scientific: "Okapia johnstoni", habitat: "Land", region: "Congo rainforest", status: "Endangered", image: "https://images.unsplash.com/photo-1785277168940-9ac364c6c085?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Blue wildebeest", scientific: "Connochaetes taurinus", habitat: "Land", region: "African savanna", status: "Stable", image: "https://images.unsplash.com/photo-1517118828960-de5ea37d8ae6?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Emperor penguin", scientific: "Aptenodytes forsteri", habitat: "Ocean", region: "Antarctica", status: "Near threatened", image: "https://images.unsplash.com/photo-1587606605848-7395dfb56d90?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Axolotl", scientific: "Ambystoma mexicanum", habitat: "Wetlands", region: "Mexico City canals", status: "Critically endangered", image: "https://images.unsplash.com/photo-1718393178841-015484337266?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Pangolin", scientific: "Manis pentadactyla", habitat: "Land", region: "South and Southeast Asia", status: "Critically endangered", image: "https://images.unsplash.com/photo-1603703661537-137f7373028a?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Platypus", scientific: "Ornithorhynchus anatinus", habitat: "Wetlands", region: "Eastern Australia", status: "Near threatened", image: "https://images.unsplash.com/photo-1709187149178-8142bdac880c?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Hammerhead shark", scientific: "Sphyrna mokarran", habitat: "Ocean", region: "Tropical coastlines", status: "Critically endangered", image: "https://images.unsplash.com/photo-1706957782008-c26bd6c10840?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Arctic fox", scientific: "Vulpes lagopus", habitat: "Land", region: "Arctic tundra", status: "Least concern", image: "https://images.unsplash.com/photo-1470093851219-69951fcbb533?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Tasmanian devil", scientific: "Sarcophilus harrisii", habitat: "Land", region: "Tasmania", status: "Endangered", image: "https://images.unsplash.com/photo-1564360827970-90aea1384d80?auto=format&fit=crop&w=1400&q=88" },
-  { name: "Manatee", scientific: "Trichechus manatus", habitat: "Ocean", region: "Caribbean and Gulf coast", status: "Vulnerable", image: "https://images.unsplash.com/photo-1502727002602-2e55a2b341a4?auto=format&fit=crop&w=1400&q=88" },
+  { name: "Red fox", scientific: "Vulpes vulpes", habitat: "Land", region: "Northern hemisphere", status: "Stable", image: getAnimalImage("Red fox") },
+  { name: "Green sea turtle", scientific: "Chelonia mydas", habitat: "Ocean", region: "Tropical seas", status: "Endangered", image: getAnimalImage("Green sea turtle") },
+  { name: "Reef manta ray", scientific: "Mobula alfredi", habitat: "Ocean", region: "Indo-Pacific", status: "Vulnerable", image: getAnimalImage("Reef manta ray") },
+  { name: "Greater flamingo", scientific: "Phoenicopterus roseus", habitat: "Air", region: "Coastal wetlands", status: "Stable", image: getAnimalImage("Greater flamingo") },
+  { name: "Poison dart frog", scientific: "Dendrobatidae", habitat: "Wetlands", region: "Central America", status: "Threatened", image: getAnimalImage("Poison dart frog") },
+  { name: "Swallowtail butterfly", scientific: "Papilionidae", habitat: "Air", region: "Temperate forest", status: "Monitored", image: getAnimalImage("Swallowtail butterfly") },
+  { name: "Masai giraffe", scientific: "Giraffa tippelskirchi", habitat: "Land", region: "East African savanna", status: "Endangered", image: getAnimalImage("Masai giraffe") },
+  { name: "African elephant", scientific: "Loxodonta africana", habitat: "Land", region: "Sub-Saharan Africa", status: "Endangered", image: getAnimalImage("African elephant") },
+  { name: "Plains zebra", scientific: "Equus quagga", habitat: "Land", region: "Eastern Africa", status: "Near threatened", image: getAnimalImage("Plains zebra") },
+  { name: "Cheetah", scientific: "Acinonyx jubatus", habitat: "Land", region: "African grasslands", status: "Vulnerable", image: getAnimalImage("Cheetah") },
+  { name: "Giant Pacific octopus", scientific: "Enteroctopus dofleini", habitat: "Ocean", region: "North Pacific", status: "Data deficient", image: getAnimalImage("Giant Pacific octopus") },
+  { name: "Bottlenose dolphin", scientific: "Tursiops truncatus", habitat: "Ocean", region: "Temperate seas", status: "Stable", image: getAnimalImage("Bottlenose dolphin") },
+  { name: "Grey reef shark", scientific: "Carcharhinus amblyrhynchos", habitat: "Ocean", region: "Coral reefs", status: "Endangered", image: getAnimalImage("Grey reef shark") },
+  { name: "Long-snouted seahorse", scientific: "Hippocampus guttulatus", habitat: "Ocean", region: "Atlantic seagrass", status: "Data deficient", image: getAnimalImage("Long-snouted seahorse") },
+  { name: "European brown bear", scientific: "Ursus arctos arctos", habitat: "Land", region: "Northern forests", status: "Protected", image: getAnimalImage("European brown bear") },
+  { name: "Eurasian lynx", scientific: "Lynx lynx", habitat: "Land", region: "Boreal forest", status: "Recovering", image: getAnimalImage("Eurasian lynx") },
+  { name: "White-tailed deer", scientific: "Odocoileus virginianus", habitat: "Land", region: "North America", status: "Stable", image: getAnimalImage("White-tailed deer") },
+  { name: "Eastern grey squirrel", scientific: "Sciurus carolinensis", habitat: "Land", region: "Eastern woodlands", status: "Stable", image: getAnimalImage("Eastern grey squirrel") },
+  { name: "Northern raccoon", scientific: "Procyon lotor", habitat: "Wetlands", region: "North America", status: "Expanding", image: getAnimalImage("Northern raccoon") },
+  { name: "Scarlet macaw", scientific: "Ara macao", habitat: "Air", region: "Amazon rainforest", status: "Declining", image: getAnimalImage("Scarlet macaw") },
+  { name: "Toco toucan", scientific: "Ramphastos toco", habitat: "Air", region: "South America", status: "Stable", image: getAnimalImage("Toco toucan") },
+  { name: "Eclectus parrot", scientific: "Eclectus roratus", habitat: "Air", region: "Australasian rainforest", status: "Vulnerable", image: getAnimalImage("Eclectus parrot") },
+  { name: "Indian peafowl", scientific: "Pavo cristatus", habitat: "Air", region: "Indian subcontinent", status: "Stable", image: getAnimalImage("Indian peafowl") },
+  { name: "Black-and-red broadbill", scientific: "Cymbirhynchus macrorhynchos", habitat: "Air", region: "Southeast Asia", status: "Stable", image: getAnimalImage("Black-and-red broadbill") },
+  { name: "Eastern grey kangaroo", scientific: "Macropus giganteus", habitat: "Land", region: "Eastern Australia", status: "Stable", image: getAnimalImage("Eastern grey kangaroo") },
+  { name: "Koala", scientific: "Phascolarctos cinereus", habitat: "Land", region: "Eastern Australia", status: "Vulnerable", image: getAnimalImage("Koala") },
+  { name: "Polar bear", scientific: "Ursus maritimus", habitat: "Land", region: "Arctic sea ice", status: "Vulnerable", image: getAnimalImage("Polar bear") },
+  { name: "Snowy owl", scientific: "Bubo scandiacus", habitat: "Air", region: "Arctic tundra", status: "Vulnerable", image: getAnimalImage("Snowy owl") },
+  { name: "Reindeer", scientific: "Rangifer tarandus", habitat: "Land", region: "Circumpolar tundra", status: "Vulnerable", image: getAnimalImage("Reindeer") },
+  { name: "Adélie penguin", scientific: "Pygoscelis adeliae", habitat: "Ocean", region: "Antarctica", status: "Stable", image: getAnimalImage("Adélie penguin") },
+  { name: "Common chameleon", scientific: "Chamaeleo chamaeleon", habitat: "Land", region: "Mediterranean scrub", status: "Stable", image: getAnimalImage("Common chameleon") },
+  { name: "Green iguana", scientific: "Iguana iguana", habitat: "Land", region: "Central America", status: "Stable", image: getAnimalImage("Green iguana") },
+  { name: "American alligator", scientific: "Alligator mississippiensis", habitat: "Wetlands", region: "Southeastern USA", status: "Recovered", image: getAnimalImage("American alligator") },
+  { name: "Asian water monitor", scientific: "Varanus salvator", habitat: "Wetlands", region: "South and Southeast Asia", status: "Stable", image: getAnimalImage("Asian water monitor") },
+  { name: "Capybara", scientific: "Hydrochoerus hydrochaeris", habitat: "Wetlands", region: "South America", status: "Stable", image: getAnimalImage("Capybara") },
+  { name: "North American beaver", scientific: "Castor canadensis", habitat: "Wetlands", region: "North America", status: "Stable", image: getAnimalImage("North American beaver") },
+  { name: "Dromedary camel", scientific: "Camelus dromedarius", habitat: "Land", region: "North Africa and Arabia", status: "Domesticated", image: getAnimalImage("Dromedary camel") },
+  { name: "Fennec fox", scientific: "Vulpes zerda", habitat: "Land", region: "Sahara Desert", status: "Stable", image: getAnimalImage("Fennec fox") },
+  { name: "California sea lion", scientific: "Zalophus californianus", habitat: "Ocean", region: "Eastern Pacific", status: "Stable", image: getAnimalImage("California sea lion") },
+  { name: "Southern stingray", scientific: "Hypanus americanus", habitat: "Ocean", region: "Western Atlantic", status: "Near threatened", image: getAnimalImage("Southern stingray") },
+  { name: "Bornean orangutan", scientific: "Pongo pygmaeus", habitat: "Land", region: "Borneo rainforest", status: "Critically endangered", image: getAnimalImage("Bornean orangutan") },
+  { name: "Brown-throated sloth", scientific: "Bradypus variegatus", habitat: "Land", region: "Central and South America", status: "Stable", image: getAnimalImage("Brown-throated sloth") },
+  { name: "Meerkat", scientific: "Suricata suricatta", habitat: "Land", region: "Southern Africa", status: "Stable", image: getAnimalImage("Meerkat") },
+  { name: "Orca", scientific: "Orcinus orca", habitat: "Ocean", region: "Global oceans", status: "Data deficient", image: getAnimalImage("Orca") },
+  { name: "Spotted hyena", scientific: "Crocuta crocuta", habitat: "Land", region: "Sub-Saharan Africa", status: "Stable", image: getAnimalImage("Spotted hyena") },
+  { name: "Southern white rhinoceros", scientific: "Ceratotherium simum", habitat: "Land", region: "Southern Africa", status: "Near threatened", image: getAnimalImage("Southern white rhinoceros") },
+  { name: "Bighorn sheep", scientific: "Ovis canadensis", habitat: "Land", region: "Western North America", status: "Stable", image: getAnimalImage("Bighorn sheep") },
+  { name: "Mountain goat", scientific: "Oreamnos americanus", habitat: "Land", region: "North American ranges", status: "Stable", image: getAnimalImage("Mountain goat") },
+  { name: "Alpine ibex", scientific: "Capra ibex", habitat: "Land", region: "European Alps", status: "Recovered", image: getAnimalImage("Alpine ibex") },
+  { name: "Red panda", scientific: "Ailurus fulgens", habitat: "Land", region: "Eastern Himalayas", status: "Endangered", image: getAnimalImage("Red panda") },
+  { name: "Western lowland gorilla", scientific: "Gorilla gorilla gorilla", habitat: "Land", region: "Central African rainforest", status: "Critically endangered", image: getAnimalImage("Western lowland gorilla") },
+  { name: "Atlantic puffin", scientific: "Fratercula arctica", habitat: "Air", region: "North Atlantic", status: "Vulnerable", image: getAnimalImage("Atlantic puffin") },
+  { name: "Moose", scientific: "Alces alces", habitat: "Wetlands", region: "Northern forests", status: "Stable", image: getAnimalImage("Moose") },
+  { name: "Brown pelican", scientific: "Pelecanus occidentalis", habitat: "Air", region: "American coastlines", status: "Recovered", image: getAnimalImage("Brown pelican") },
+  { name: "African lion", scientific: "Panthera leo", habitat: "Land", region: "Sub-Saharan Africa", status: "Vulnerable", image: getAnimalImage("African lion") },
+  { name: "Hippopotamus", scientific: "Hippopotamus amphibius", habitat: "Wetlands", region: "Sub-Saharan Africa", status: "Vulnerable", image: getAnimalImage("Hippopotamus") },
+  { name: "Black rhinoceros", scientific: "Diceros bicornis", habitat: "Land", region: "Eastern and southern Africa", status: "Critically endangered", image: getAnimalImage("Black rhinoceros") },
+  { name: "Giant panda", scientific: "Ailuropoda melanoleuca", habitat: "Land", region: "Central China", status: "Vulnerable", image: getAnimalImage("Giant panda") },
+  { name: "Harbor seal", scientific: "Phoca vitulina", habitat: "Ocean", region: "Northern coastlines", status: "Stable", image: getAnimalImage("Harbor seal") },
+  { name: "Japanese macaque", scientific: "Macaca fuscata", habitat: "Land", region: "Japanese islands", status: "Stable", image: getAnimalImage("Japanese macaque") },
+  { name: "Komodo dragon", scientific: "Varanus komodoensis", habitat: "Land", region: "Indonesian islands", status: "Endangered", image: getAnimalImage("Komodo dragon") },
+  { name: "Okapi", scientific: "Okapia johnstoni", habitat: "Land", region: "Congo rainforest", status: "Endangered", image: getAnimalImage("Okapi") },
+  { name: "Blue wildebeest", scientific: "Connochaetes taurinus", habitat: "Land", region: "African savanna", status: "Stable", image: getAnimalImage("Blue wildebeest") },
+  { name: "Emperor penguin", scientific: "Aptenodytes forsteri", habitat: "Ocean", region: "Antarctica", status: "Near threatened", image: getAnimalImage("Emperor penguin") },
+  { name: "Axolotl", scientific: "Ambystoma mexicanum", habitat: "Wetlands", region: "Mexico City canals", status: "Critically endangered", image: getAnimalImage("Axolotl") },
+  { name: "Pangolin", scientific: "Manis pentadactyla", habitat: "Land", region: "South and Southeast Asia", status: "Critically endangered", image: getAnimalImage("Pangolin") },
+  { name: "Platypus", scientific: "Ornithorhynchus anatinus", habitat: "Wetlands", region: "Eastern Australia", status: "Near threatened", image: getAnimalImage("Platypus") },
+  { name: "Hammerhead shark", scientific: "Sphyrna mokarran", habitat: "Ocean", region: "Tropical coastlines", status: "Critically endangered", image: getAnimalImage("Hammerhead shark") },
+  { name: "Arctic fox", scientific: "Vulpes lagopus", habitat: "Land", region: "Arctic tundra", status: "Least concern", image: getAnimalImage("Arctic fox") },
+  { name: "Tasmanian devil", scientific: "Sarcophilus harrisii", habitat: "Land", region: "Tasmania", status: "Endangered", image: getAnimalImage("Tasmanian devil") },
+  { name: "Manatee", scientific: "Trichechus manatus", habitat: "Ocean", region: "Caribbean and Gulf coast", status: "Vulnerable", image: getAnimalImage("Manatee") },
 
-  // ── 23 New Species (with your provided images) ──
+  // ── 23 New Species ──
   { name: "Whale shark", scientific: "Rhincodon typus", habitat: "Ocean", region: "Tropical open oceans", status: "Vulnerable", image: getAnimalImage("Whale shark") },
   { name: "Blue whale", scientific: "Balaenoptera musculus", habitat: "Ocean", region: "Global oceans", status: "Endangered", image: getAnimalImage("Blue whale") },
   { name: "Great white shark", scientific: "Carcharodon carcharias", habitat: "Ocean", region: "Temperate coastal seas", status: "Vulnerable", image: getAnimalImage("Great white shark") },
@@ -115,7 +114,6 @@ const species = [
 type SpeciesDetail = { diet: string; lifespan: string; size: string; activity: string; fact: string; };
 
 const speciesDetails: Record<string, SpeciesDetail> = {
-  // Existing 77
   "Panthera uncia": { diet: "Wild sheep, ibex", lifespan: "15–18 years", size: "75–150 cm", activity: "Dawn and dusk", fact: "Its oversized paws act like natural snowshoes on steep Himalayan slopes." },
   "Megaptera novaeangliae": { diet: "Krill, small fish", lifespan: "80–90 years", size: "12–16 metres", activity: "Seasonal migration", fact: "Each population develops complex songs that evolve from year to year." },
   "Bubo bubo": { diet: "Mammals, birds", lifespan: "20–30 years", size: "58–75 cm", activity: "Nocturnal", fact: "Its powerful flight is nearly silent because of specialized feather edges." },
@@ -220,7 +218,6 @@ const speciesDetails: Record<string, SpeciesDetail> = {
   "Pteronura brasiliensis": { diet: "Fish, crabs, small caimans", lifespan: "10–15 years", size: "1.5–1.8 metres", activity: "Daytime", fact: "Giant otters live in tight family groups and defend territories vocally." },
 };
 
-// ─── EXTINCTION MEMORIAL DATA (16 species) ────────────────────────────────
 type ExtinctSpecies = {
   name: string;
   scientific: string;
@@ -300,7 +297,6 @@ function conservationContext(status: string) {
   return "Populations are currently considered relatively secure, but long-term monitoring and healthy habitat remain important.";
 }
 
-// ─── FIELD NOTES ARTICLES ────────────────────────────────
 type FieldNote = {
   id: string;
   label: string;
@@ -695,7 +691,6 @@ export default function App() {
   const [compareA, setCompareA] = useState(0);
   const [compareB, setCompareB] = useState(1);
 
-  // AI Drawer
   const [aiOpen, setAiOpen] = useState(false);
   const [aiInput, setAiInput] = useState("");
   const [aiMessages, setAiMessages] = useState<ChatMessage[]>([
@@ -832,7 +827,6 @@ export default function App() {
   const detailsA = speciesDetails[speciesA.scientific] || { diet: "—", lifespan: "—", size: "—", activity: "—", fact: "—" };
   const detailsB = speciesDetails[speciesB.scientific] || { diet: "—", lifespan: "—", size: "—", activity: "—", fact: "—" };
 
-  // ─── AI ask handler (Option C) ────────────────────────
   const askAI = async () => {
     const q = aiInput.trim();
     if (!q || aiLoading) return;
@@ -841,7 +835,28 @@ export default function App() {
     setAiLoading(true);
     const lower = q.toLowerCase();
 
-    // 1. Exact/near species match
+    if (/^(hi|hello|hey|yo|help|what can you do)\b/i.test(lower)) {
+      setAiMessages((m) => [...m, {
+        role: "ai",
+        text: "Hello! I am Wildform Intelligence. I know every creature in the 100-species archive, the 16 extinct species in Memoriam, and all Field Notes articles.\n\nTry asking:\n• Tell me about the snow leopard\n• Which animals are critically endangered?\n• What ocean animals live here?\n• Why did the thylacine go extinct?\n• Give me a random animal"
+      }]);
+      setAiLoading(false);
+      return;
+    }
+
+    if (lower.includes("random")) {
+      const idx = Math.floor(Math.random() * species.length);
+      const s = species[idx];
+      const d = speciesDetails[s.scientific];
+      setAiMessages((m) => [...m, {
+        role: "ai",
+        speciesIndex: idx,
+        text: `${s.name} (${s.scientific})\nHabitat: ${s.habitat} · Range: ${s.region}\nStatus: ${s.status}\nDiet: ${d?.diet ?? "—"} · Lifespan: ${d?.lifespan ?? "—"} · Size: ${d?.size ?? "—"}\nFact: ${d?.fact ?? "—"}`
+      }]);
+      setAiLoading(false);
+      return;
+    }
+
     let matchedIndex = species.findIndex((s) =>
       lower.includes(s.name.toLowerCase()) || lower.includes(s.scientific.toLowerCase())
     );
@@ -851,20 +866,18 @@ export default function App() {
         return words.some((w) => w.length > 3 && lower.includes(w));
       });
     }
-
     if (matchedIndex !== -1) {
       const s = species[matchedIndex];
       const d = speciesDetails[s.scientific];
       setAiMessages((m) => [...m, {
         role: "ai",
         speciesIndex: matchedIndex,
-        text: `${s.name} (${s.scientific})\nHabitat: ${s.habitat} · Range: ${s.region}\nStatus: ${s.status}\nDiet: ${d?.diet ?? "—"} · Lifespan: ${d?.lifespan ?? "—"} · Size: ${d?.size ?? "—"}\nActivity: ${d?.activity ?? "—"}\nFact: ${d?.fact ?? "—"}\n\nClick "Open full field profile" below to view the complete dossier.`
+        text: `${s.name} (${s.scientific})\nHabitat: ${s.habitat} · Range: ${s.region}\nStatus: ${s.status}\nDiet: ${d?.diet ?? "—"} · Lifespan: ${d?.lifespan ?? "—"} · Size: ${d?.size ?? "—"}\nActivity: ${d?.activity ?? "—"}\nFact: ${d?.fact ?? "—"}\n\nClick "Open full field profile" below.`
       }]);
       setAiLoading(false);
       return;
     }
 
-    // 2. Extinct species match
     const extinctMatch = extinctSpecies.find((e) =>
       lower.includes(e.name.toLowerCase()) || lower.includes(e.scientific.toLowerCase())
     );
@@ -877,31 +890,28 @@ export default function App() {
       return;
     }
 
-    // 3. Keyword category questions
     if (lower.includes("extinct") || lower.includes("memoriam")) {
-      setAiMessages((m) => [...m, {
-        role: "ai",
-        text: `The In Memoriam archive currently lists ${extinctSpecies.length} extinct species, including the Dodo (1681), Great auk (1844), Thylacine (1936), Pyrenean ibex (2000), Baiji (2006), and Pinta Island tortoise (2012).`
-      }]);
+      const list = extinctSpecies.map((e) => `• ${e.name} (${e.year})`).join("\n");
+      setAiMessages((m) => [...m, { role: "ai", text: `In Memoriam lists ${extinctSpecies.length} extinct species:\n${list}` }]);
       setAiLoading(false);
       return;
     }
-
     if (lower.includes("endangered") || lower.includes("critically")) {
-      const list = species.filter((s) => s.status.toLowerCase().includes("endangered")).slice(0, 8).map((s) => `• ${s.name} (${s.status})`).join("\n");
+      const list = species.filter((s) => /endangered|critically/i.test(s.status)).slice(0, 12).map((s) => `• ${s.name} (${s.status})`).join("\n");
       setAiMessages((m) => [...m, { role: "ai", text: `Endangered / critically endangered species in the archive:\n${list}` }]);
       setAiLoading(false);
       return;
     }
-
-    if (lower.includes("ocean") || lower.includes("sea") || lower.includes("marine")) {
-      const list = species.filter((s) => s.habitat === "Ocean").slice(0, 8).map((s) => `• ${s.name}`).join("\n");
-      setAiMessages((m) => [...m, { role: "ai", text: `Some ocean species in the archive:\n${list}\n\nTry searching the archive with the Ocean filter for all ${species.filter((s) => s.habitat === "Ocean").length} marine species.` }]);
+    const habitats = ["ocean", "land", "air", "wetlands"] as const;
+    const foundHabitat = habitats.find((h) => lower.includes(h));
+    if (foundHabitat) {
+      const cap = foundHabitat.charAt(0).toUpperCase() + foundHabitat.slice(1);
+      const list = species.filter((s) => s.habitat === cap).slice(0, 12).map((s) => `• ${s.name}`).join("\n");
+      setAiMessages((m) => [...m, { role: "ai", text: `${cap} species in the archive:\n${list}\n\nUse the ${cap} filter in the Species archive to see all of them.` }]);
       setAiLoading(false);
       return;
     }
 
-    // 4. Wikipedia fallback for unknown animals
     setAiMessages((m) => [...m, { role: "ai", text: "Searching field records..." }]);
     try {
       const wikiQuery = q.replace(/tell me about|what is|who is|information on|facts about/gi, "").trim();
@@ -911,7 +921,7 @@ export default function App() {
         if (data.extract) {
           setAiMessages((m) => [...m.slice(0, -1), {
             role: "ai",
-            text: `${data.title}\n${data.extract}\n\n(Source: Wikipedia public summary. This animal is not yet in the 100-species Wildform archive.)`
+            text: `${data.title}\n${data.extract}\n\n(Source: Wikipedia summary. This species is not yet in the 100-species archive.)`
           }]);
           setAiLoading(false);
           return;
@@ -921,7 +931,7 @@ export default function App() {
     } catch {
       setAiMessages((m) => [...m.slice(0, -1), {
         role: "ai",
-        text: "I could not find that in the 100-species archive or Wikipedia. Try asking about a specific animal name like 'snow leopard', 'blue whale', 'gharial', 'thylacine', or 'endangered species'."
+        text: `I could not find "${q}" in the archive or Wikipedia. Try a species name (snow leopard, blue whale, gharial, thylacine), or ask: "endangered species", "ocean animals", "extinct", or "random animal".`
       }]);
     }
     setAiLoading(false);
@@ -1119,7 +1129,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* ─── EXTINCTION MEMORIAL ──────────────────────────── */}
       <section className="memoriam" id="memoriam" aria-label="Extinction memorial">
         <div className="memoriam-intro">
           <p className="eyebrow"><span>05</span> In memoriam</p>
@@ -1147,7 +1156,6 @@ export default function App() {
         <p className="memoriam-footer">Extinction rates today are estimated at <strong>100–1,000×</strong> the natural background rate.</p>
       </section>
 
-      {/* ─── FIELD NOTES (multiple articles) ───────────────── */}
       <section className="journal" id="journal">
         <p className="eyebrow"><span>06</span> Field notes</p>
         <div className="journal-heading"><h2>Every creature<br />holds a <em>story.</em></h2><p>Stories from the edge of the known world, told through science, cinema, and digital craft.</p></div>
@@ -1174,7 +1182,6 @@ export default function App() {
 
       <footer><p>WILDFORM / DIGITAL NATURAL HISTORY</p><p>MADE FOR THE CURIOUS</p></footer>
 
-      {/* ─── SPECIES MODAL (scrollable fix) ──────────────── */}
       {selectedSpecies !== null && (
         <div className="species-modal" role="dialog" aria-modal="true" aria-label={`${species[selectedSpecies].name} field profile`} onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedSpecies(null); }}>
           <div className="modal-panel">
@@ -1210,7 +1217,6 @@ export default function App() {
         </div>
       )}
 
-      {/* ─── STORY MODAL (uses openNote) ─────────────────── */}
       {openNote && (
         <div className="story-modal" role="dialog" aria-modal="true" aria-label={`${openNote.title} article`} onMouseDown={(event) => { if (event.target === event.currentTarget) setOpenNote(null); }}>
           <article className="story-panel">
@@ -1282,7 +1288,6 @@ export default function App() {
         </div>
       )}
 
-      {/* ─── COMPARE MODAL ───────────────────────────────── */}
       {compareOpen && (
         <div className="compare-modal" role="dialog" aria-modal="true" aria-label="Compare two species" onMouseDown={(event) => { if (event.target === event.currentTarget) setCompareOpen(false); }}>
           <div className="compare-panel">
@@ -1340,7 +1345,6 @@ export default function App() {
         </div>
       )}
 
-      {/* ─── WILDFORM AI (Option C) ─────────────────────── */}
       <button className="ai-toggle" onClick={() => setAiOpen((o) => !o)} aria-label="Open Wildform AI assistant">
         <span>{aiOpen ? "×" : "AI"}</span>
         <em>ASK WILDFORM</em>
@@ -1377,5 +1381,3 @@ export default function App() {
     </main>
   );
 }
-
-import { Fragment } from "react";
